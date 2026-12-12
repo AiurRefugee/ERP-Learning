@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ERP 研习室 · 家具厂的一张订单</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:38px}body{margin:0;color:#202f34;font:17px/1.95 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--g:#006c61;--l:#dce4df;--o:#ab4a22}
+nav{position:fixed;inset:0 auto 0 0;width:274px;background:#f5f7f4;border-right:1px solid var(--l);padding:34px 23px;overflow:auto;z-index:4}nav b{font-size:21px;letter-spacing:1px}nav b i{display:inline-block;border:3px solid var(--g);width:17px;height:20px;vertical-align:-2px;margin-right:11px;box-shadow:4px -4px #a1cbc1}
+a{color:var(--g);text-underline-offset:4px}nav a{display:block;text-decoration:none;color:#546360;font-size:14px;padding:5px 9px;line-height:1.65}nav a:hover,nav a.sel{color:var(--g);background:#e2efea}nav a.ch{color:#152f2b;font-weight:650;font-size:16px;margin:17px 0 5px;padding-left:0}nav a.ch span{color:var(--g);font:14px monospace;margin-right:10px}nav a.ch.active{color:var(--g)}nav small{display:block;margin:2px 0 24px;color:#697774}hr{border:0;border-top:1px solid var(--l);margin:22px 0}main{margin-left:274px;padding:0 5vw}article{max-width:820px;margin:auto;padding:47px 0 80px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:14px;color:#657471;padding-bottom:15px;border-bottom:1px solid var(--l)}h1,h2,h3{line-height:1.42;letter-spacing:-.02em}h1{font-size:clamp(28px,3.2vw,42px);margin:12px 0 14px}h2{font-size:25px;margin:40px 0 12px}h2 em{font:17px monospace;color:var(--g);margin-right:12px}p{margin:12px 0}small,figcaption{font-size:14px;color:#526962;line-height:1.7}strong,.tag{color:var(--g)}.tag{font:600 13px/1.6 system-ui;letter-spacing:1.6px}button,input,select{font:inherit;color:inherit;accent-color:var(--g)}button,select,.go{border:1px solid #bfcfc9;background:white;padding:6px 13px;cursor:pointer;font-size:15px;line-height:1.7;border-radius:0;text-decoration:none}button:hover,.go{color:white;background:var(--g)}button:disabled{opacity:.4;pointer-events:none}.term{font:inherit;padding:0;color:var(--g);border:0;border-bottom:1px dashed;background:none}.intro{display:grid;grid-template-columns:1fr 235px;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid var(--l)}.intro p{color:#4a5b59;font-size:18px}.intro svg{width:100%;display:block}
+figure{margin:26px 0;background:#f4f8f6;border-top:3px solid #167968;padding:20px 24px}figure h3{margin:0 0 7px;font-size:20px}figure p,details,summary{font-size:16px}figure svg{display:block;width:100%;max-width:580px;margin:12px auto}label{display:flex;gap:12px;align-items:center;font-size:15px;margin:10px 0}input[type=range]{flex:1;min-width:55px}output{font-weight:bold;min-width:50px;text-align:right;color:var(--g)}.result{border-top:1px solid #cddcd6;margin-top:14px;padding-top:10px;font-variant-numeric:tabular-nums}.warn{color:var(--o)}table{font-size:15px;line-height:1.65;border-collapse:collapse;width:100%;margin:15px 0}td,th{padding:8px 6px;text-align:left;border-bottom:1px solid #ccdcd7}th{color:var(--g)}summary{color:var(--g);cursor:pointer}details{margin:15px 0;padding:12px 0;border-bottom:1px solid var(--l)}.quiz button{margin:3px 6px 3px 0}.quiz button[aria-pressed=true]{background:#154b43;color:white}.quiz{margin:20px 0}.quiz div{font-size:15px}footer{margin-top:35px}#pop{position:fixed;width:min(355px,94vw);padding:18px;background:white;box-shadow:0 8px 40px #153a3930;border:1px solid #accbc1;font-size:15px;z-index:6;max-height:80vh;overflow:auto}#pop button{font-size:14px;padding:4px 9px}#menu,#close,#shade{display:none}progress{width:100%;height:6px;accent-color:var(--g)}textarea{width:100%;height:140px;font:15px/1.7 system-ui}section{scroll-margin-top:10px}
+@media(max-width:940px){main{margin:0}nav{display:none}nav.open{display:block}#menu,#close{display:inline-block}#close{float:right}nav.open+#shade{display:block;position:fixed;inset:0;background:#14343144;z-index:3}article{padding-top:0}header{position:sticky;top:0;background:white;z-index:2;padding:10px 0}html{scroll-padding-top:76px}}
+@media(max-width:620px){.intro{grid-template-columns:1fr;gap:0;padding:24px 0 12px}.intro svg{max-width:190px;margin:auto}.intro p{font-size:16px}figure{padding:16px 13px;margin-inline:-5px}h2{font-size:22px}td,th{padding:6px 3px;font-size:13px}header{font-size:12px}label{gap:5px;font-size:14px}output{min-width:38px}}
+</style>
+<nav id="nav"><button id="close">关闭</button><b><i></i>ERP 研习室</b><small>原理与应用教程　·　第 3 版</small><div id="toc"></div><hr><div id="progress"></div><a href="#record">查看学习记录 ↗</a></nav><div id="shade"></div>
+<main><article><header><button id="menu">☰ 目录</button><span>制造业案例　 /　SO-17</span><span id="pg"></span></header><div id="body"></div><footer id="foot"></footer></article></main><aside id="pop" hidden role="dialog" aria-label="术语解释"></aside>
+<script>
+const $=id=>document.getElementById(id),titles=['初识 ERP','管理需求推动 ERP 的发展','ERP 为企业带来的效益','基础数据与企业运营'],pages=['1–7','8–23','24–30','31–44'],leads=[
+['十张边桌，为什么只做八张？','周一早上，客户订了 10 张边桌，周五交货。库房还有 2 张成品和 7 条桌腿。采购员想立刻订 40 条腿。先别下单，看看这张订单究竟消耗了什么。'],
+['总量够了，周三为什么还缺料？','那批 5 条桌腿本来周三开工前到厂，供应商改口说周四送到。周五交货日期没变。现在采购表上的总数依然对，车间却可能停工。'],
+['仓库少了 125 万，赚了多少？','订单开始准时交付，财务却没有在利润表里找到全部减少的库存金额。把镜头从 SO-17 拉远到一整年，我们要分别追踪资金占用、费用和服务表现。'],
+['计划算得对，车间为什么装不完？','SO-17 要做 8 张桌子，领料单却只让仓库发 24 条腿。电脑每一步都算对了。沿着订单往回查，第一条错误记录藏在哪里？']]
+const chapters=[
+[
+['财富、制造业和竞争','1','同一批木料，直接卖掉和做成方便搬运的边桌，客户愿付的价格可能不同。工厂把材料、劳动、设备和设计组合起来，改变了产品能满足的需要。只有售价还能覆盖投入，这种加工才可能持续。','客户比较的还有交期和质量。若同行周五能送到，报价便宜但说不准何时到货的工厂也可能失去订单。因此，销售说出“周五可以”之前，必须能看见车间和仓库的约束。'],
+['制造业悖论','2','销售希望任何款式随时有货，生产想整月只做一款以减少换线，财务想少占资金。三方都有理由。假如为了省一次换线多做 50 张胡桃色边桌，明天来的订单却要浅橡色，就会出现满仓和缺货同时发生的局面。','让各部门共用一个检验标准。固定客户要的款式和日期，比较哪些安排能如约交货、又少占用库存。这样，讨论就从“谁该让步”变成“哪份计划能执行”。'],
+['制造业基本方程和 MRP','3','先回答四个问题。要制造多少成品？每件用什么？开工时已有多少可用？缺口如何补？把需求写作 A、单件用量写作 B、可用资源写作 C，教材用 A × B − C = D 表示缺口。实际建议补量通常还要把负数截到零。','这里得算两层。先用 2 张合格且未被占用的成品抵掉部分订单，得到要生产的 8 张。再查 [BOM]，每张用 4 条腿，故毛需求为 32 条。若现有 7 条，另有 5 条开工前确定到货，且暂不留安全库存，就只缺 20 条。','@order','[MRP] 把这类计算沿产品结构逐层重复，并且附上日期。成品的库存已在第一层扣过，不能再把它当成可拆用的 8 条桌腿。'],
+['ERP 能够做什么','3–5','订单录入后，销售先确认哪些成品可分配，计划员安排余量，采购跟进短缺件。仓库收货时，已订未到的数量转入现有量。生产领料、完工、发货继续改变记录，财务据此追踪成本。共同的订单号让问题可以回查。','[ERP] 使计划能随需求变化重算。缺料预警可以减少临时加急，稳定计划可以减少无效换线，可靠交期可以改善服务。若车间两天才补录一次领料，屏幕上的数字仍然可能误导销售。','@stock'],
+['ERP 实施的可靠路线','5–6','先选一种产品试跑。管理层决定交期和库存冲突时谁来裁决，业务人员核准结构与余额，关键用户用真实流程练习收货、撤销和重排，再把试算与手工结果对照。差异未解释前，先追到第一笔不一致的记录。','教材强调人、数据与技术的配合。可以把实施分成明确目标、组织和培训、准备数据、试点、切换、持续复核几个环节。验收时让接替老员工的人独立处理一次急单，才能看出流程是否真的落地。'],
+['ERP 相关名词辨析','6–7','沿订单找边界。客户关系管理 CRM 记录机会和沟通，供应链管理 SCM 协调上下游，供应商关系管理 SRM 记录供方表现。产品生命周期管理 PLM 管设计版本，制造执行系统 MES 反馈车间实绩，商业智能 BI 用历史数据分析交付。不同软件可能把这些功能放在同一系统。','准时制 JIT 关注何时供给，全面质量管理 TQM 关注全员改进，精益生产 LP 关注减少浪费，业务流程重组 BPR 重新设计交接。电子商务 EC 可以把订单送进来。下一章再看 [MRP]、[MRP II] 与 [ERP] 各自新增了哪一层决策。']
+],
+[
+['早期库存管理与订货点法','8–11','先想象每天稳定领用的包装胶带。若每天用 10 卷，采购需 3 天，另留 5 卷应急，那么从下单到收货要用 30 卷。库存位置降到 35 卷时就应触发补货。这里把库存位置简化为在手加在途减欠交，订多少是另一个决策。','@rop','桌腿却不同。周一、周二可能一条都不用，周三一次领走 32 条。按平均速度外推会掩盖尖峰。即使每种零件各自有 90% 的概率齐备，若 10 种互相独立且全部必需，整套齐备的概率也只有 0.9 的十次方，约 35%。'],
+['复杂物料需求与时段式 MRP','12–15','##2.2.1　从库存水位到需求日期','客户决定要几张桌子，这叫独立需求。桌腿用量可以从桌子数量推得，这叫相关需求。同一条腿若还作为维修备件单卖，则要把两种来源按时段合并，再扣一次库存。','##2.2.2　先检查输入和假设','[MPS] 指定周五完工 8 张，[BOM] 指定每张 4 条腿，[库存记录] 给出期初和确定到货。计划期要覆盖累计提前期。下面假设用量、记录和交期可靠，领料发生在开工日，按净缺口逐批订购，暂不限制产能。','##2.2.3　先算接收，再倒排下达','成品制造需 2 个工作日，周五完工对应周三开工。组件在周三用，所以周四到的货不能抵周三的缺口。每期先把上期结余加确定到货、减本期毛需，再与安全库存比较。缺多少就计划接收多少，最后按采购提前期倒推下单日。','@mrp','检查默认列。周三从 7 + 5 − 32 得到补货前的 −20，保留 2 条后应补 22，预计结余为 2。第一章算出 20，差的正是这 2 条缓冲。把到货推迟一天，周三要补 27，周四的 5 条仍会入账。'],
+['物料与生产管理集成的闭环 MRP','15–17','排出物料计划后，装配班长提出另一道约束。每张要 2 个标准工时，8 张需要 16 小时，若有效能力只有 12 小时，齐料也只能装 6 张。[CRP] 把订单沿工艺路线分到工作中心，逐期比较负荷与能力。','@cap','经营规划先定方向，销售与运作规划平衡产品族，再细化为主生产计划。物料与能力检查发现瓶颈后，向上反馈调整批次、班次或交期。执行后用实收、实耗和完工数再次更新计划，形成闭环。'],
+['生产与财务管理一体化的 MRP II','17–18','把缺的 4 小时补齐，有加班和外协两个选项。假设加班增量成本为 80 元每小时，外协两张的增量成本为每张 190 元，两者都能按期。前者多花 320 元，后者多花 380 元。只看数量，两个方案没有区别。','[MRP II] 让生产、采购和财务沿同一组业务数据推算资源和金额。还没执行就能先模拟换方案的后果。比较时只计随方案改变的成本，若外协还需运输或复验，必须放回同一口径。'],
+['集成企业内外部信息的 ERP','18–22','若供应商承诺改期，工厂需要把变化传给计划、销售和客户。ERP 把这种协作扩展到企业边界，兼顾不同工厂、生产方式和经营地区。按库存生产先做标准件，按订单装配等选项确定再组合，按订单设计还得把设计变更纳入交付。','教材从功能扩展、混合制造、主动控制与决策、开放的信息技术环境解释这次演变。跨企业协同进一步要求双方约定物料、单位和时间含义。供应商说“周三发车”，计划员却填“周三可用”，接口即使正常工作也会制造缺料。']
+],
+[
+['定量的效益','24–26','先分清存量与流量。教材例 3.1 假定年产值 1,000 万元，产品成本占 75%，全年成本流量就是 750 万元。若同一批资金每年周转 2 次，平均占用 375 万元。周转达到 3 次，只需 250 万元。两者相差的 125 万元，是少压在货物里的资金。','若持有费用随平均库存按每年 25% 变化，少占 125 万元才会带来每年 31.25 万元的费用节约。固定仓租未必随之减少，实际测算时应分离真正可节省的部分。','@money','沿教材例 3.2–3.4 继续算。采购基数为 500 万元，降价 5% 省 25 万元。直接和间接劳动成本分别少 10 万、5 万。服务改善若使销售多 100 万元，按 10% 利润率只增加 10 万利润。加上 31.25 万，合计 81.25 万元。','教材把 125 万库存释放、81.25 万增益及应收和应付变化带来的 50 万与 15 万合并，得到 271.25 万元的示例现金效益。这依赖收益均变现等假设。评价真实项目还要扣除实施、订阅、维护及培训费用，且不能每年再算一次初始资金释放。'],
+['定性的效益','26–29','把时间拨回供应商改期那天。计划员用同一份结构表定位受影响的订单，销售在客户催问前提出分批交付。即使这次没有增加销售额，组织发现和处理风险的方式已经变了。','沿着教材的八个角度观察。工程师能否复用旧设计？质量问题能否追到批次？管理者能否更早发现偏差？决策前能否比较替代方案？员工是否有时间解决根因？跨部门协作是否少了反复核数？数据是否暴露了意料之外的问题？业务扩大后是否创造了新的就业机会？最后一项还涉及企业之外的影响。','试着给“沟通更好”找证据。例如连续四周记录改期通知到客户确认的中位时长，同时检查承诺兑现率。若通知更快但违约更多，就要回头检查承诺是否经过产能验证。'],
+['来自用户的信息','29–30','教材例 3.4 给出一家企业上线前后的多项费用。按表中合计，原来每年 304.3 万美元，后来 136.2 万美元，相差 168.1 万美元。例 3.5 则从流程规范、资金占用和信息共享解释使用者感受到的变化。两种证据回答不同的问题。','若家具厂同期精简了产品款式，平均库存也会下降。先选销量、品类和季节相近的对照期，再比较每百单缺料次数、库存周转和延期率。同步保留订单修改记录，才能判断变化从哪里来。','@evidence']
+],
+[
+['物料主文件','31–32','沿领料单往回查，第一步是确认“腿”究竟指什么。为边桌 T10、桌面 P10、腿组件 L10 和螺栓 B10 各设唯一物料代码。颜色、尺寸或接口改变到不能互换时，应按企业规则区分物料。别把可变的供应商名称塞进永久编号。','[物料主文件] 把工程规格、采购来源、库存单位、计划参数和成本信息挂在同一身份下。仓库以条计数，采购按箱下单，就要明确每箱多少条。错一个换算系数，采购单和收货单都可能看起来合理。'],
+['物料清单','32–37','##4.2.1　沿父子关系展开','一张桌面、四条腿、八颗螺栓只是一份汇总。要知道螺栓什么时候用，还要知道它装在哪里。下面假设每个腿组件预装两颗螺栓，腿组件再装入整桌。为单独观察工程用量，先假定所有组件都需要新制，不抵扣半成品库存。','@bom','同一物料可以在多个父项中重复使用。子项行要记录单位用量、有效日期、用量基准和损耗。若领出材料中有 10% 会损失，交付 90 件合格品需投入 100 件。按投入损失率计算时用 90 ÷ 0.9，不能直接给 90 加 10%。','##4.2.2　准确性和维护','若工程图已经改成四腿，生产版本仍写三腿，每装 8 张就短 8 条。盘点可以证明库里有几条，却不能修正每张该用几条。请工程、生产和成本人员拿同一生效日期的样件、图纸、领料记录交叉核对，发布批准后的主清单。','##4.2.3　选择报告方向','单层展开看直接子项，多层展开看整棵树。反向查 B10，先找到直接父项 L10，再向上找到最终产品 T10。追查召回范围还要结合生效版本、批次和实际领用记录。'],
+['工作中心','37–38','两条装配线若能执行相同工序，并且排程时允许互换，就可以按一个能力单元考虑。专用设备无法替代时，合并会把闲置能力错当成瓶颈工序的可用能力。[工作中心] 还承接派工、实绩和费用归集。','每班两个工位，各开 8 小时，名义能力为 16 工时。利用率表示可用时间中实际投入的比例，效率比较挣得的标准工时和实际投入时间。两者相乘才能把日历时间换成标准能力。','@wc'],
+['工艺路线','39–40','[工艺路线] 给出先后顺序、在哪做和做多久。假设工序 10 为备料，20 为装配，30 为检验。若装配准备每批 1 小时、每件 0.5 小时，做 8 件占用 5 小时。拆成两批就要准备两次，共 6 小时。此处单独分析装配工序，不沿用第二章整张桌子的工时。','路线为能力计划、提前期和成本提供共同依据。把装配指向空闲的包装组，系统会显示装配组负荷很轻，现场却仍然排队。应先检查高频路线，再在每张订单释放前确认版本与资源匹配。'],
+['提前期','40–41','从下达任务到完成，先排队，再准备、加工、等待移交、运送。排队是工件等机器，加工后等待是成品等下一次交接。两种等待都拉长交期，只有一部分时间真的占用机器。','@time','多层制造中，能并行采购的两种部件要等较晚的那一种。若桌面需 3 天，腿组件需 5 天，最终装配再用 2 天，完全并行且到齐才装时累计提前期为 7 天。'],
+['库存记录','41','[库存记录] 是会随交易改变的动态数据。周三收货前有 7 条，确认在途 5 条。收货后在手变成 12 条，原在途应归零。若仍保留那 5 条，计划会以为有 17 条，把净需少算 5 条。','教材给出的检查基准包括库存记录准确度至少 95%，物料清单和工艺路线准确度通常要达到 98% 以上。抽查时先约定合格口径。100 行中即使只有一行错，若恰好是所有型号共用的腿，仍应优先修复。'],
+['供应商主文件和客户主文件','41–42','供方记录说明向谁买、对方料号、价格、币种、付款条件和交货表现。客户记录说明向谁卖、收货地、结算方式与信用条件。采购用 L10 查到对方的箱装编码，销售用 SO-17 查到实际收货地。','若收货地址与开票地址不同，只维护一个地址就会使物流或结算出错。换供方时也应核对包装单位及交货期，避免上一家的参数跟着物料代码继续流转。'],
+['初始数据环境的建立','42–44','先定义编码、单位、日历和责任人，再逐项问清谁会用这些信息做什么决定。随后找来源、标出冲突、确定录入和审核人，约定过渡期间哪些数据可暂估、何时必须以实数替换。','物料先于结构，工作中心先于路线。结存和未结订单要取自同一截止时点。试跑一次 SO-17，把计划、领料、完工和出库与独立走算逐项比对，再决定能否切换。','@audit']
+]]
+const terms={
+'ERP':['Enterprise Resource Planning · 企业资源计划','协调企业资源、业务流程与外部协作。订单改期会影响供货和交付承诺。','2-5','MRP II'],
+'MRP':['Material Requirements Planning · 物料需求计划','由产品计划向下算出何物、多少、何时需要。能算缺料，不保证机器有空。','2-2','BOM'],
+'MRP II':['Manufacturing Resource Planning · 制造资源计划','把制造所需的人、机、料和金额放入一致的计划，可在执行前模拟。','2-4','CRP'],
+'BOM':['Bill of Materials · 物料清单','按父子关系记录组成和用量。单件用 4 条腿，与仓库现有 7 条分属不同记录。','4-2','物料主文件'],
+'MPS':['Master Production Schedule · 主生产计划','规定具体产品或计划项目的数量和完成日期。要交 10 张，有 2 张可用时可以只做 8 张。','2-2','MRP'],
+'CRP':['Capacity Requirements Planning · 能力需求计划','将订单换算成各期各工作中心的工时负荷，判断计划是否可执行。','2-3','工作中心'],
+'库存记录':['Inventory record · 库存记录','按物料、地点和时间跟踪在手、已分配与预计接收。预留不直接减少实物。','4-6','MRP'],
+'物料主文件':['Item master · 物料主文件','定义物料身份和相对稳定的属性。今天收货多少要查交易记录。','4-1','库存记录'],
+'工作中心':['Work center · 工作中心','以一组可排程资源计算能力、负荷与成本。可以是一台机器或一个班组。','4-3','工艺路线'],
+'工艺路线':['Routing · 工艺路线','记载加工顺序、资源、准备和加工时间。用什么料则查物料清单。','4-4','BOM']}
+
+const labs={
+order:['01　算一笔采购缺口','试着让成品库存超过订单量，观察需求从哪一层归零。',[['客户订购 / 张',0,20,10],['可用成品 / 张',0,15,2],['已有桌腿 / 条',0,45,7]],(a,b,c)=>{let n=Math.max(0,a-b),g=4*n,d=Math.max(0,g-c-5);return bars(['毛需求','现有及在途','需补'],[g,c+5,d])+note('先做 '+n+' 张，再补 '+d+' 条','成品净需 '+n+' × 4 = '+g+' 条。扣掉现有 '+c+' 条和准时到货的 5 条，'+(d?'还差 '+d+' 条。':'本次无需追加采购。'))}],
+stock:['02　跟着订单看库存','独立演示 2 张已完工边桌的流转。先猜一猜，发货是否会再次减少可分配数量？',[['事件',0,3,0]],i=>{let r=[0,2,1,0][i],s=i>=2?1:0;return bars(['实物','预留','自由可用'],[2-s,r,2-s-r])+note(['收到订单','预留两张','先发一张','取消余下预留'][i],['未做分配，2 张都可以使用。','实物还在库中，但没有可分给他人的余量。','实物和预留各减 1，可用量仍是 0。','另 1 张回到自由库存，仓库没有收货。'][i])}],
+rop:['03　什么时候该订货？','假定每日匀速领用，当前库存位置 35 卷且无在途。试着把交期从 3 天缩到 2 天。',[['日均用量 / 卷',1,20,10],['采购天数',1,6,3],['安全库存 / 卷',0,15,5]],(a,b,c)=>{let p=a*b+c;return bars(['库存位置','订货点'],[35,p])+note(a+' × '+b+' + '+c+' = '+p+' 卷',35<=p?'已触发补货。'+(35<a*b?'按当前用量，等货期间还会缺货。':'触发点只决定时机。'):'尚未触发，还可以消耗 '+(35-p)+' 卷。')}],
+mrp:['04　把一周的账按天摊开','周五完工，周三开工。尝试将已订 5 条的到货日从周三移到周四。单位均为条。',[['到货日 / 周几',1,5,3],['安全库存',0,7,2],['采购提前期 / 天',1,4,1],['开工量 / 张',0,12,8]],(day,s,l,n)=>{
+let r=[1,2,3,4,5].map(i=>i===day?5:0),g=[0,0,4*n,0,0],bal=7,end=[],plan=[],rel=[0,0,0,0,0]
+r.forEach((v,i)=>{bal+=v-g[i];let net=Math.max(0,s-bal);plan.push(net);bal+=net;end.push(bal);if(i>=l)rel[i-l]=net})
+return table(['周','一','二','三','四','五'],[['毛需求',...g],['确定到货',...r],['计划接收',...plan],['预计结余',...end],['计划下达',...rel]])+note(plan[2]?['周二','周一','上周五','上周四'][l-1]+'下达 '+plan[2]+' 条':'本周不必下新单','周三补货前有 '+(end[1]+r[2])+' 条，需领 '+g[2]+' 条，另留 '+s+' 条。'+(l>2&&plan[2]?'下达日已在表外，需核实加急或重排，不能假定已经下单。':'只按工作日倒排，未计节假日。'))}],
+cap:['05　检验装配计划','每张 2 标准工时。只调可用工时，找到刚好能完成计划的位置。',[['计划量 / 张',1,12,8],['有效工时',0,24,12]],(n,h)=>bars(['负荷','能力'],[n*2,h])+note('本期最多完成计划中的 '+Math.min(n,Math.floor(h/2))+' 张',h>=2*n?'能力检查通过，仍需确认到料。':'缺 '+(n*2-h)+' 工时。先把缺口反馈给排程，再承诺交付。')],
+money:['06　把资金释放和年度节约拆开','年产品成本固定为 750 万元，原周转 2 次。把费率调成零，哪一项仍然存在？',[['新周转次数 / 年',1,6,3],['可避免费率 / %',0,40,25]],(n,p)=>{let z=750/n,x=375-z;return bars(['原平均库存','新平均库存'],[375,z])+note('资金释放 '+x+' 万元 · 年节约 '+ +(x*p/100).toFixed(3)+' 万元','原占用 375 − 新占用 '+z+' = '+x+'。'+(x<0?'负值表示占用增加。':'')+'只有可避免的年持有费计入此项节约。')}],
+evidence:['07　同一批数据，两种结论','上期 100 单中 8 单延期。本期延期 10 单。改变本期订单总数，看看比例是否改善。',[['本期订单数',50,250,200]],n=>bars(['上期 %','本期 %'],[8,+(1000/n).toFixed(2)])+note(n>125?'延期率下降':n===125?'延期率持平':'延期率上升','分子是延期订单，分母是同期应交订单。只有在口径一致时才可比较。')],
+bom:['08　把桌腿沿结构展开','切换正反查。把腿数改成 3，找出对下一级螺栓的影响。',[['整桌 / 张',1,15,8],['清单腿数 / 张',3,4,4],['反向追溯',0,1,0]],(n,k,rev)=>svg('<path d="M170 31V47H72V61 M170 47H255V61 M255 93V119" fill="none" stroke="#49776c" stroke-width="2"/>'+[[170,16,'T10 边桌 × '+n],[72,77,'P10 桌面 × '+n],[255,77,'L10 腿 × '+k*n],[255,135,'B10 栓 × '+k*n*2]].map(([x,y,t],i)=>'<rect x="'+(x-68)+'" y="'+(y-15)+'" width="136" height="30" fill="'+(rev?i===3:i===0?'#11695d':'#d8ebe5').toString().replace('true','#11695d').replace('false','#d8ebe5')+'"/>'+txt(x,y+5,t,'middle',(rev?i===3:i===0)?'white':'#153b37')).join(''),153)+note(rev?'B10 → L10 → T10':'每张 '+k+' 条腿，每腿 2 颗栓',k===3?'与四腿设计相比少 '+n+' 条腿、'+2*n+' 颗栓。先查版本。':'用量吻合。反查能定位受影响的父项，不能单独证明某批已装用。')],
+wc:['09　从出勤时间换算能力','两工位各 8 小时，试试满勤而效率低于 100% 的情况。',[['利用率 / %',0,100,75],['效率 / %',50,120,100]],(u,e)=>{let h=+(16*u*e/10000).toFixed(3);return bars(['日历工时','标准能力'],[16,h])+note('16 × '+u+'% × '+e+'% = '+h+' 标准工时','利用率改变投入时间，效率改变同样时间完成的标准工作量。零投入时按零能力计划。')}],
+time:['10　从五段时间中找瓶颈','以一批为单位。准备和运送各 1 小时。把加工压到 1 小时，再试着减少排队。',[['排队 / 小时',0,24,12],['加工 / 小时',1,8,4],['等待 / 小时',0,12,6]],(q,r,w)=>bars(['排队','准备','加工','等待','运送'],[q,1,r,w,1])+note('本批共 '+(q+r+w+2)+' 小时','排队和等待合计 '+(q+w)+' 小时。若工件大部分时间都在等，优先检查放行节奏和转运批量。')],
+audit:['11　上线前试算','目标为 8 张四腿桌，期初 7 条，已收 5 条，安全库存为零。修正两个独立错误，把补量恢复到 20 条。',[['每张用量',3,4,3],['未清在途 / 条',0,5,5]],(k,t)=>bars(['正确净需','系统建议'],[20,8*k-12-t])+note('8 × '+k+' − 12 − '+t+' = '+(8*k-12-t)+' 条',(k!==4?'清单与设计不符。':'结构通过。')+(t?'已收货仍挂在途，重复计供给。':'在途已清。')+(k===4&&!t?'试算通过。':'继续核对。'))]
+}
+function txt(x,y,t,a='start',c='#21443f'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="13">'+t+'</text>'}
+function svg(s,h){return '<svg viewBox="0 0 340 '+h+'" aria-hidden="true">'+s+'</svg>'}
+function bars(names,v){return svg(v.map((n,i)=>txt(0,22+i*33,names[i])+'<rect x="84" y="'+(8+i*33)+'" width="198" height="16" fill="#dfebe7"/><rect x="84" y="'+(8+i*33)+'" width="'+198*n/Math.max(1,...v)+'" height="16" fill="'+['#196e62','#d3884b','#344e64'][i%3]+'"/>'+txt(337,22+i*33,n,'end')).join(''),v.length*33).replace('aria-hidden="true"','role="img" aria-label="'+names.map((a,i)=>a+v[i]).join('，')+'"')}
+function note(t,p){return '<strong>'+t+'</strong><p>'+p+'</p>'}
+function table(h,r){return '<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function lab(id){let [t,p,c]=labs[id];return '<figure id="'+id+'"><h3>'+t+'</h3><figcaption>'+p+'</figcaption>'+c.map(([s,a,b,v])=>'<label>'+s+'<input aria-label="'+s+'" type="range" min="'+a+'" max="'+b+'" value="'+v+'"><output></output></label>').join('')+'<div class="result" aria-live="polite"></div><div class="line">'+(id==='stock'?'<button data-d="-1">上一步</button><button data-d="1">下一步</button>':'<small>教学模拟 · 可调参数</small>')+'<button data-d="0">重置</button></div></figure>'}
+function init(f){
+let id=f.id,inputs=[...f.querySelectorAll('input')],buttons=f.querySelectorAll('button')
+function draw(){let v=inputs.map(x=>+x.value);inputs.forEach((x,i)=>x.nextElementSibling.value=id==='bom'&&i===2?(v[i]?'反查':'正查'):v[i]);f.querySelector('.result').innerHTML=labs[id][3](...v);if(id==='stock'){buttons[0].disabled=!v[0];buttons[1].disabled=v[0]===3}}
+buttons.forEach(b=>b.onclick=()=>{let d=+b.dataset.d;if(d)inputs[0].value=+inputs[0].value+d;else inputs.forEach((x,i)=>x.value=labs[id][2][i][3]);draw()});f.oninput=draw;draw()}
+
+const quiz=[
+[['订 10 张，有 2 张可用，腿有 7 条且另有 5 条准时到，不留缓冲。补多少条？','28 条|20 条|32 条',1,'漏扣了现有成品。|先算 8 × 4，再减 12。|32 是毛需求，尚未抵减供给。',3],['预留 2 张后发出 1 张，现有 1 张，系统仍预留 2 张。先查哪里？','补录入库|检查计价|检查预留核销',2,'没有新的实物到货。|金额不改变预留数量。|发货应同步核销相应预留。',4],['新订单要白桌，仓中只有黑桌。能直接抵扣吗？','不能直接抵扣|总数够即可',0,'规格或替代规则也要满足。|总数掩盖了品种差异。',2]],
+[['5 条桌腿改到周四，周三需 32 条，期初 7，安全量 2。应补多少？','22 条|27 条|25 条',1,'周四的货赶不上开工。|32 + 2 − 7 = 27。|漏了缓冲。',2],['齐料后，16 工时的任务只有 12 工时可用。先做什么？','再买材料|反馈能力缺口',1,'额外物料不会增加工时。|缺 4 工时，要调整能力或时间。',3],['同一零件既随整桌生产又独立销售，如何核算？','合并同期需求再净算|两边各扣全量库存',0,'同一库存池只能抵一次。|这样会重复使用库存。',2]],
+[['少占用 125 万元，年可避免费率 20%，每年省多少？','125 万元|25 万元',1,'这是资金释放量。|125 × 20% = 25。',1],['上线后延期单从 8 增到 10，能断定服务退步吗？','可以|要看应交总量',1,'订单规模可能也在变。|先比较相同口径的延期率。',3],['换型通知变快，哪种证据更有用？','同时核对响应时间和交付达成|只统计登录次数',0,'能把行为变化和结果联系起来。|登录增加不代表承诺兑现。',2]],
+[['6 张桌子，每张 4 条腿，每腿两颗栓，全部新制用多少栓？','24 颗|12 颗|48 颗',2,'只算到腿。|漏乘每桌腿数。|6 × 4 × 2 = 48。',2],['刚收 5 条，现有量已增加，在途没有冲减。净需求怎样变？','少算 5 条|多算 5 条',0,'同一供给被算两次。|供给虚高会压低缺口。',6],['两种外购件并行需 4 天、6 天，到齐后装配 1 天。至少多久？','11 天|7 天|6 天',1,'两项可以并行。|较慢的 6 天再加装配 1 天。|还需要装配。',5]]]
+let answers={},chapter=-1,anchor,active,nav=$('nav'),pop=$('pop')
+try{answers=JSON.parse(localStorage.getItem('erp17-v1')||'{}')||{}}catch{}
+function art(c){
+let legs=[[108,84],[39,119],[176,119],[108,155]].map(([x,y])=>'<g transform="translate('+x+' '+y+')"><path d="M0 0l10 5v58l-10-5Z" fill="#aa6637"/><path d="M10 5l10-5v58l-10 5Z" fill="#73472c"/><path d="M0 0l10-5 10 5-10 5Z" fill="#efbf85"/><path d="M10 -5v-25" stroke="#398578" stroke-dasharray="3 3"/></g>').join('')
+return '<svg viewBox="0 0 240 230" role="img" aria-label="边桌分解图，一块桌面和四条腿"><defs><pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10L20 0 40 10 20 20Z" fill="none" stroke="#e5efeb"/></pattern></defs><path fill="url(#grid)" d="M0 150L120 90 240 150 120 210Z"/>'+legs+'<g stroke="#965a32" stroke-linejoin="round"><path d="M20 61L118 12 216 61 118 111Z" fill="#edc08c"/><path d="M20 61v12l98 50v-12Z" fill="#bd7944"/><path d="M118 111l98-50v12l-98 50Z" fill="#965a32"/><path d="M43 50l98 49M68 37l98 50M93 25l98 50" opacity=".42"/></g><path d="M152 42l28-21h43M121 181h72" stroke="#006c61" fill="none"/>'+txt(222,16,'P10 × 1','end')+txt(224,198,'L10 × 4','end')+'</svg>'}
+function progress(){
+let n=0,r=0;quiz.forEach((qs,c)=>qs.forEach((q,i)=>{let a=answers[c+'-'+i];if(a!=null){n++;if(a===q[2])r++}}))
+$('progress').innerHTML='<small>答对 '+r+' / 12　 ·　未测 '+(12-n)+'</small><progress max="12" value="'+r+'"></progress>'}
+function record(){return quiz.map((qs,c)=>titles[c]+'\n'+qs.map((q,i)=>{let a=answers[c+'-'+i];return (a==null?'未测':a===q[2]?'已答对':'复习 '+(c+1)+'.'+q[4])+' · '+q[0]+(a==null?'':' '+q[3].split('|')[a])}).join('\n')).join('\n\n')}
+function grade(c,i){let key=c+'-'+i,a=answers[key],q=quiz[c][i],el=$('q'+i)
+el.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===a);b.onclick=()=>{answers[key]=j;try{localStorage.setItem('erp17-v1',JSON.stringify(answers))}catch{}grade(c,i);progress();$('log').value=record()}})
+el.lastElementChild.innerHTML=a==null?'未测':(a===q[2]?'<strong>答对了。</strong>':'<b class="warn">再想想。</b>')+q[3].split('|')[a]+' <a href="#s'+(c+1)+'-'+q[4]+'">回看 '+(c+1)+'.'+q[4]+'</a>'}
+function paragraph(p){if(p.startsWith('@'))return lab(p.slice(1));if(p.startsWith('##'))return '<h3>'+p.slice(2)+'</h3>';return '<p>'+p.replace(/\[([^\]]+)\]/g,'<button class="term" data-t="$1">$1</button>')+'</p>'}
+function render(c){
+chapter=c;let no=c+1
+$('pg').textContent='第 0'+no+' 章　 /　书页 '+pages[c]
+$('toc').innerHTML=chapters.map((a,j)=>'<a class="ch '+(j===c?'active':'')+'" href="#c'+(j+1)+'"><span>0'+(j+1)+'</span>'+titles[j]+'</a>'+(j===c?a.map(([t],i)=>'<a href="#s'+no+'-'+(i+1)+'">'+no+'.'+(i+1)+'　'+t+'</a>').join('')+'<a href="#test'+no+'">章末练习</a>':'')).join('')
+$('body').innerHTML='<div id="c'+no+'" class="intro"><div><div class="tag">第 0'+no+' 章　 /　'+titles[c]+'</div><h1>'+leads[c][0]+'</h1><p>'+leads[c][1]+'</p></div>'+art(c)+'</div>'+chapters[c].map(([t,p,...ps],i)=>'<section id="s'+no+'-'+(i+1)+'"><h2><em>'+no+'.'+(i+1)+'</em>'+t+'</h2>'+ps.map(paragraph).join('')+'<small>教材对照　·　书页 '+p+'</small></section>').join('')+'<section id="test'+no+'"><h2>章末练习</h2>'+quiz[c].map(([q,o],i)=>'<div class="quiz" id="q'+i+'"><small>'+['预测结果','定位问题','迁移应用'][i]+'</small><p>'+q+'</p>'+o.split('|').map(s=>'<button>'+s+'</button>').join('')+'<div aria-live="polite"></div></div>').join('')+'</section><details id="record"><summary>学习记录 · 可复制到下次学习</summary><textarea id="log" aria-label="学习记录" readonly></textarea><button id="copy">复制记录</button> <small>只在本浏览器尝试保存最近答案</small></details><small>依据《ERP 原理与应用教程》第 3 版第 '+no+' 章改写。SO-17 和交互参数为教学示例，各实验独立；第三章标明例号的数据取自教材。书页加 10 即为本扫描版 PDF 页码。</small>'
+$('foot').innerHTML=(c?'<a href="#c'+c+'">← 上一章</a>':'<span></span>')+(c<3?'<a class="go" href="#c'+(no+1)+'">下一章　'+titles[c+1]+' →</a>':'<a class="go" href="#c1">回到第一章 ↑</a>')
+document.title=titles[c]+' · ERP 研习室'
+document.querySelectorAll('figure').forEach(init)
+document.querySelectorAll('.term').forEach(b=>b.onclick=()=>{anchor=b;show(b.dataset.t)})
+quiz[c].forEach((_,i)=>grade(c,i));progress();$('log').value=record()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(record());$('copy').textContent='已复制'}catch{$('log').select();$('copy').textContent='已选中，请复制'}}
+}
+function show(t){let [word,def,link,rel]=terms[t];pop.innerHTML='<div class="line"><strong>'+t+'</strong><button id="dismiss">关闭</button></div><b>'+word+'</b><p>'+def+'</p><div class="line"><button id="rel">相关 · '+rel+'</button><a href="#s'+link+'">定位正文 ↗</a></div>';pop.hidden=false;let r=anchor.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-10))+'px';pop.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-pop.offsetHeight-12))+'px';$('rel').onclick=()=>show(rel);$('dismiss').onclick=hide;$('dismiss').focus({preventScroll:true})}
+function hide(){pop.hidden=true;anchor?.focus({preventScroll:true})}
+function closeNav(){nav.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('menu').onclick=()=>{nav.classList.add('open');$('menu').setAttribute('aria-expanded','true');$('close').focus()}
+$('close').onclick=$('shade').onclick=()=>{closeNav();$('menu').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!pop.hidden)hide();if(nav.classList.contains('open'))$('close').click()}})
+document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))pop.hidden=true})
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){closeNav();pop.hidden=true;if(a.hash===location.hash)route()}})
+function route(){let h=location.hash.slice(1)||'c1',m=h.match(/^(?:s|c|test)([1-4])/),c=m?+m[1]-1:Math.max(0,chapter);if(c!==chapter)render(c);if(h==='record')$('record').open=true
+closeNav();pop.hidden=true;let target=$(h);if(!target||h.startsWith('c'))window.scrollTo(0,0);else{target.scrollIntoView();target.tabIndex=-1;target.focus({preventScroll:true})}highlight()}
+function highlight(){let el=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.38).pop();document.querySelectorAll('#toc a:not(.ch)').forEach(a=>a.classList.toggle('sel',!!el&&a.hash==='#'+el.id))}
+window.onhashchange=route;window.addEventListener('scroll',highlight,{passive:true});route()
+</script></html>
