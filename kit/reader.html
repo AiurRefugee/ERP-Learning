@@ -6,6 +6,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:15px}#shade{dis
 @media(max-width:960px){nav{display:none}main{margin:0}.open nav{display:block}.open #shade{display:block}.mobile{display:block}.tools{opacity:.6!important}}
 @media(max-width:620px){body{--size:17px}header{padding:0 8px;gap:0}header button{padding:5px 7px}#where{font-size:12px}article{padding:27px 19px 80px}section .tools{position:static;flex-direction:row;justify-content:end;font-size:14px;margin-top:4px}section{margin:26px 0}.graph,.quiz,.card{padding:14px}.long{display:none}h2{font-size:1.32em}nav{max-width:90vw}.shell{margin-inline:-5px}.between{gap:4px}}
 @media print{nav,header,.tools,aside,#float,footer{display:none!important}main{margin:0}article{padding:0}.quiz,.shell{break-inside:avoid}}
+[data-node]{cursor:pointer;fill:#263c74}[data-node] rect{fill:white;stroke:#bccbe9}[data-node].on rect,[data-node]:hover rect{fill:#3458bd;stroke:#3458bd}[data-node].on text,[data-node]:hover text{fill:white}.chosen{stroke:#3458bd;stroke-width:1.8}
 </style>
 <nav><div class="between"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6q6-2 13 3 7-5 13-3v19q-6-2-13 2-7-4-13-2ZM16 9v18"/><path d="M8 12l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1"/></svg><span id="name"></span></div><button class="mobile" onclick="closeAll()">×</button></div><div id="status"></div><a href="#map">⌘　全书知识图谱</a><div id="toc"></div><hr><button onclick="shelf()">☆　书签与摘录</button><br><button onclick="review()">↻　复习与进度</button><br><button onclick="native()">⇩　下载与 DeepTutor</button></nav>
 <div id="shade" onclick="closeAll()"></div><main><header><button aria-label="目录" onclick="menu()">☰</button><span id="where"></span><button onclick="searchBook()">搜索</button><button onclick="settings()">Aa</button><button onclick="shelf()">笔记</button><button class="primary" onclick="ask()">本页提问</button></header><article><div id="content"></div><footer id="foot"></footer></article></main>
@@ -69,11 +70,29 @@ function styleBook(n){if(n===0)state.serif=!state.serif;else state.size=Math.min
 function applyStyle(){document.body.style.setProperty('--size',18+state.size+'px');document.body.classList.toggle('reading',state.serif)}
 function native(){panel('下载与 DeepTutor','<p>当前阅读版可离线阅读。下载的书籍包包含正文、实验与空白学习进度，不包含私人笔记。</p><a href="book.zip" download>下载 DeepTutor 工作区书籍 ↓</a><a href="index.html" download>下载单文件阅读版 ↓</a><hr><p>适配 DeepTutor 1.7.7。在自己的单用户环境停止服务后，将压缩包中的 book_ 文件夹放入当前工作区的 book 目录，保持目录层级，不要覆盖同名书。重启后在 Books 中打开。页面对话和模型改写使用该实例的模型设置。</p><a href="https://github.com/HKUDS/DeepTutor" target="_blank" rel="noopener">DeepTutor 项目 ↗</a><small>本阅读版独立实现。数据模型和部分创作提示词来源于 HKUDS / DeepTutor，采用 Apache 2.0 许可。</small>')}
 function searchBook(){panel('搜索全书','<input id="search" type="search" placeholder="输入概念、案例或问题"><div id="matches"></div>');$('search').oninput=()=>{let q=$('search').value.trim().toLowerCase();$('matches').innerHTML=q?blocks.map(b=>{let s=b.title+' '+(b.type==='section'?(state.edits[b.id]??prose(b)):b.type==='interactive'?b.payload.bridge_text:JSON.stringify(b.payload)),i=s.toLowerCase().indexOf(q);return i<0?'':navLink(b.id,esc(b.title)+'<br><small>'+esc(s.slice(Math.max(0,i-24),i+42))+'</small>')}).join('')||'没有找到匹配内容':''};$('search').focus()}
+function conceptDiagram(){
+const nodes=spine.concept_graph.nodes,edges=spec.edges,labels=new Map(nodes.map(n=>[n.id,n.label])),pos=new Map(),groups=new Map()
+let all=nodes.slice(),k=0
+while(all.length&&k<=nodes.length){
+let row=all.filter(n=>edges.filter(e=>e[1]===n.id).every(e=>pos.has(e[0])))
+if(!row.length)break
+for(let j=0;j<row.length;j+=3){
+let part=row.slice(j,j+3)
+part.forEach((n,i)=>pos.set(n.id,[(i+.5)*360/part.length,k*62+21]))
+k++
+}
+all=all.filter(n=>!pos.has(n.id))
+}
+let paths=edges.map(([a,b,r])=>{let [x,y]=pos.get(a),[u,v]=pos.get(b),m=(y+v)/2;return '<path data-a="'+esc(a)+'" data-b="'+esc(b)+'" d="M'+x+' '+(y+15)+' C'+x+' '+m+' '+u+' '+m+' '+u+' '+(v-18)+'" stroke="#a4b6dc" fill="none" marker-end="url(#arrow)"><title>'+esc(r)+'</title></path>'}).join('')
+let boxes=Array.from(pos,([id,[x,y]])=>'<g data-node="'+esc(id)+'" role="button" tabindex="0" aria-label="'+esc(labels.get(id))+'" transform="translate('+x+' '+y+')"><rect x="-55" y="-15" width="110" height="30" rx="7"/><text y="4" font-size="'+Math.min(13,98/labels.get(id).length)+'" text-anchor="middle">'+esc(labels.get(id))+'</text></g>').join('')
+return '<svg viewBox="0 0 360 '+(62*k-18)+'" style="display:block;max-width:490px;width:100%;margin:auto"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#8398cc" d="M0 0L6 3L0 6Z"/></marker></defs>'+paths+boxes+'</svg>'
+}
+
 function overview(){
-let nodes=chapters.flatMap((c,i)=>spec.chapters[i].concepts),node=id=>nodes.find(n=>n[0]===id)
-return '<div class="kicker">全书概览</div><h1>'+esc(spec.title)+'</h1><p>'+esc(spec.description)+'</p>'+navLink(state.last,'继续阅读 →','primary')+'<div class="graph"><b>概念之间怎样关联？</b><p><small>选择概念查看依赖和去向，再跳到正文。</small></p>'+chapters.map((c,i)=>'<p><small>第 '+(i+1)+' 章</small>'+spec.chapters[i].concepts.map(n=>'<button data-node="'+esc(n[0])+'">'+esc(n[1])+'</button>').join('')+'</p>').join('')+'<div id="graphInfo"></div></div>'+chapters.map((c,i)=>navLink('c'+(i+1),'<b>'+(i+1)+'　'+esc(c.title)+'</b><small>'+esc(c.summary)+'</small>','path')).join('')}
+return '<div class="kicker">全书概览</div><h1>'+esc(spec.title)+'</h1><p>'+esc(spec.description)+'</p>'+navLink(state.last,'继续阅读 →','primary')+'<div class="graph"><b>概念之间怎样关联？</b><p><small>选择概念查看依赖和去向，再跳到正文。</small></p>'+conceptDiagram()+'<div id="graphInfo"></div></div>'+chapters.map((c,i)=>navLink('c'+(i+1),'<b>'+(i+1)+'　'+esc(c.title)+'</b><small>'+esc(c.summary)+'</small>','path')).join('')}
 function graph(id){let list=spec.chapters.flatMap(c=>c.concepts),n=key=>list.find(x=>x[0]===key),chip=k=>navLink(n(k)[3],esc(n(k)[1])+' ↗')
-document.querySelectorAll('[data-node]').forEach(btn=>{btn.classList.toggle('on',btn.dataset.node===id);btn.onclick=()=>graph(btn.dataset.node)})
+document.querySelectorAll('[data-node]').forEach(btn=>{btn.classList.toggle('on',btn.dataset.node===id);btn.onclick=()=>graph(btn.dataset.node);btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();graph(btn.dataset.node)}}})
+document.querySelectorAll('[data-a]').forEach(p=>p.classList.toggle('chosen',p.dataset.a===id||p.dataset.b===id))
 $('graphInfo').innerHTML='<hr>'+chip(id)+'<p>'+esc(n(id)[2])+'</p>'+spec.edges.filter(([a,b])=>a===id||b===id).map(([a,b,r])=>'<div>'+chip(a)+' → '+chip(b)+'<small class="edge">'+esc(r)+'</small></div>').join('')}
 function track(){if(idx<0)return;let hit=[...document.querySelectorAll('section')].filter(x=>x.getBoundingClientRect().top<innerHeight*.37).at(-1);if(!getSelection().toString().trim())current=hit?.id||pages[idx].blocks[0].id
 document.querySelectorAll('.sub a').forEach(x=>x.classList.toggle('on',x.hash==='#'+current))

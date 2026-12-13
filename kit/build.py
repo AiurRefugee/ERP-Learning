@@ -61,7 +61,7 @@ for i,ch in enumerate(spec['chapters'],1):
             names=['front','back'] if kind=='flash_cards' else ['date','title','description']
             payload={'cards' if kind=='flash_cards' else 'events':[dict(zip(names,l.split('|'),strict=True)) for l in body.splitlines()]}
         elif kind=='callout':payload=dict(label=title,variant='key_idea',body=body)
-        elif kind=='text':payload=dict(body=body)
+        elif kind=='text':payload=dict(body=body,content=body,format='markdown')
         else:raise ValueError(kind)
         if bridge:payload['bridge_text']=bridge
         page.blocks.append(Block(id=key,type=kind,title=title,status='ready',payload=payload,
@@ -69,6 +69,8 @@ for i,ch in enumerate(spec['chapters'],1):
     assert page.blocks and any(b.type.value=='section' for b in page.blocks)
     assert all(n[3] in {b.id for b in page.blocks} for n in ch['concepts'])
     assert all(j<i and j>0 for j in ch['requires'])
+assert all(c['concepts'] for c in spec['chapters'])
+assert all(re.fullmatch('[a-zA-Z0-9_-]+',n['id']) and n['label'] for n in nodes)
 ids={n['id'] for n in nodes}
 assert len(ids)==len(nodes)
 sorter=TopologicalSorter()
@@ -80,8 +82,23 @@ spine=Spine(book_id=bid,chapters=chapters,concept_graph=dict(nodes=nodes,edges=e
 book=Book(id=bid,title=spec['title'],description=spec['description'],sources=[dict(kind='manual',label=spec['source'])],language='zh',depth='deep',status='ready',
  proposal=dict(title=spec['title'],description=spec['description'],scope=spec['source'],estimated_chapters=len(pages),target_level=spec['level']),
  chapter_count=len(chapters),page_count=len(pages))
-native={'manifest':book,'spine':spine,'progress':Progress(book_id=bid),'inputs':BookInputs(user_intent=spec['description'],source_context=spec['source'])}
+native={'manifest':book,'spine':spine,'progress':Progress(book_id=bid),'inputs':BookInputs(language='zh',user_intent=spec['description'],source_context=spec['source'])}
 native.update({'pages/'+p.id:p for p in pages})
+from upstream.graph import render_mermaid
+overview=Chapter(id='ch_overview',title='全书概览',order=0,content_type='overview',auto_overview=True,page_ids=['pg_overview'])
+index=[dict(id=c.id,title=c.title,summary=c.summary,objectives=c.learning_objectives,order=c.order,content_type=c.content_type.value,page_id=c.page_ids[0]) for c in chapters]
+graph=spine.concept_graph
+graph_data=graph.model_dump(mode='json')
+overview_page=Page(id='pg_overview',book_id=bid,chapter_id=overview.id,title=overview.title,order=0,status='ready',content_type='overview',blocks=[
+ Block(id='overview_intro',type='text',title=book.title,status='ready',payload=dict(content=book.description,format='markdown')),
+ Block(id='overview_map',type='concept_graph',title='知识图谱',status='ready',params=dict(concept_graph=graph_data,chapter_index=index),
+       payload=dict(render_type='concept_graph',code=dict(language='mermaid',content=render_mermaid(graph)),graph=graph_data,
+                    index=dict(chapters=index,node_to_chapter={n.id:n.chapter_id for n in graph.nodes})))])
+book.page_count+=1
+native_spine=spine.model_copy(deep=True)
+native_spine.chapters.insert(0,overview)
+native.update({'spine':native_spine,'pages/pg_overview':overview_page})
+
 with zipfile.ZipFile(out/'book.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name,obj in native.items():
         raw=obj.model_dump_json(indent=2)
