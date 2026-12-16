@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {calculateMRP}=require('./mrp.js');
+const {calculateMRP,buildMRPSteps,revealMRP}=require('../docs/mrp.js');
 const d={initial:23,lead:4,safety:0,moq:0,gross:[0,20,0,25,0,15,12,0],scheduled:[0,0,30,0,0,0,0,0]};
 let r=calculateMRP(d);
 assert.deepEqual(r.rows.map(x=>x.raw),[23,3,33,8,8,-7,-19,-19]);
@@ -15,3 +15,19 @@ r=calculateMRP({...d,lead:0,safety:10});
 assert.ok(r.rows.every(x=>x.stock>=10));
 assert.deepEqual(r.releases,r.rows.map(x=>x.receipt));
 console.log('MRP defaults, MOQ, safety stock, zero lead and overdue releases passed');
+
+const seq=buildMRPSteps(d).steps;
+assert.equal(seq.length,56);
+assert.deepEqual(seq.slice(35,42).map(x=>x.key),['opening','raw','before','net','receipt','stock','release']);
+assert.deepEqual(seq.slice(35,42).map(x=>x.value),[8,-7,-7,7,7,0,2]);
+assert.equal(seq[38].substitution,'max(0, 0 − (-7)) = 7');
+assert.equal(revealMRP(d,0).known.size,0);
+assert.equal(revealMRP(d,1).known.size,1);
+assert.equal(revealMRP(d,41).releases[1],0);
+assert.equal(revealMRP(d,42).releases[1],7);
+assert.equal(revealMRP(d,48).releases[2],0);
+assert.equal(revealMRP(d,49).releases[2],12);
+assert.deepEqual(revealMRP(d,56).releases,[0,7,12,0,0,0,0,0]);
+assert.equal(revealMRP(d,56).known.size,56);
+assert.equal(revealMRP({...d,moq:20},42).releases[1],20);
+console.log('All 56 atomic steps, progressive reveal and release backfill verified');

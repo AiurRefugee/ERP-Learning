@@ -51,6 +51,8 @@ jobs:
           ref: main
           persist-credentials: false
       - run: test -f docs/index.html
+      - run: node --check docs/mrp.js
+      - run: node reader/mrp.test.cjs
       - run: node reader/verify-static.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
