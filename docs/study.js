@@ -157,8 +157,9 @@ document.addEventListener('click',e=>{
   if(id==='gloss')return leave(()=>{location.href=file(21)+'#h-'+arg});
   if(id==='again')return show('quiz',+arg);
   if(id==='ai')return leave(()=>{
-    if(ch!==2)location.href=file(2)+'#note='+arg;
-    else all('learning-note')[+arg]?.shadowRoot.querySelector('.trigger').click()
+    const [target,index]=arg.includes('.')?arg.split('.').map(Number):[2,+arg];
+    if(ch!==target)location.href=file(target)+'#note='+index;
+    else all('learning-note')[index]?.shadowRoot.querySelector('.trigger').click()
   });
   if(Object.hasOwn(pages,id))show(id,arg);
 });
@@ -207,7 +208,7 @@ const pages={
   progress(){
     const last=get('last'),lab=get('mrp'),ai=get('ai');
     body.innerHTML='<small>百分比按阅读位置估算</small>'+(last?jump([last.n,last.i,'',last.offset],'继续阅读 · '+html(last.label)):'')+
-    (lab?row('lab','继续实验 · 第 '+lab.step+' 步'):'')+(ai?row('ai:'+ai.i,'上次讲解 · '+html(ai.name)):'')+
+    (lab?row('lab','继续实验 · 第 '+lab.step+' 步'):'')+(ai?row('ai:'+(ai.ch||2)+'.'+ai.i,'上次讲解 · '+html(ai.name)):'')+
     titles.map((_,i)=>{const n=i+1,p=progress(n);return jump([n,p?.i||0,'',p?.offset||0],html(title(n)),(p?p.pct+'% · '+p.label:'未记录')+(get('quiz.'+n)?.ok?' · 自测已通过':''))}).join('')
   },
   related(){
@@ -257,7 +258,7 @@ function search(q=''){
     const terms=studyTerms.map((t,i)=>[t,i]).filter(([t])=>t.slice(0,3).some(w=>w.toLowerCase().includes(query)));
     const aliases=[query,...terms.filter(([t])=>t.slice(0,3).some(w=>w.toLowerCase()===query)).flatMap(([t])=>t.slice(0,3).filter(Boolean).map(w=>w.toLowerCase()))];
     const matches=s=>aliases.some(w=>s.toLowerCase().includes(w));
-    const extras=[['lab','实验 · MRP 逐步计算'],['ai:0','AI · 时段式 MRP 的前提与假设'],['ai:1','AI · 表 2.2 的逐时区计算 MRP'],['ai:2','AI · 为什么说 ERP 已死？ERP is Dead、ERP II 与协同商务']];
+    const extras=[['lab','实验 · MRP 逐步计算'],['ai:0','AI · 时段式 MRP 的前提与假设'],['ai:1','AI · 表 2.2 的逐时区计算 MRP'],['ai:2','AI · 为什么说 ERP 已死？ERP is Dead、ERP II 与协同商务'],['ai:4.0','AI · 图号、物料号与版次有什么区别？Drawing No.']];
     out.innerHTML=extras.filter(([,label])=>matches(label)).map(([k,label])=>row(k,label)).join('')+
       (query?terms.map(([t,i])=>row('term:'+i,'术语 · '+termName(t))).join(''):'');
     if(!query){status.textContent='输入关键词检索 21 章 · ⌘ K / Ctrl K';return}
@@ -378,7 +379,7 @@ function notes(){
 }
 all('learning-note').forEach((note,i)=>{
   note.shadowRoot.querySelector('dialog').addEventListener('close',()=>note.querySelector('mrp-demo')?.pause?.());
-  new MutationObserver(()=>{if(note.hasAttribute('open'))set('ai',{name:note.dataset.title,i})}).observe(note,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(()=>{if(note.hasAttribute('open'))set('ai',{name:note.dataset.title,i,ch})}).observe(note,{attributes:true,attributeFilter:['open']});
 });
 const hash=new URLSearchParams(location.hash.slice(1));
 if(hash.has('read')||hash.has('note')){
