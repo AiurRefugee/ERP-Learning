@@ -10,3 +10,6 @@ Whenever the user asks an ERP textbook-related learning question, answer it and 
 - Use only native HTML/CSS/JS/Web Components/MathML/SVG; no CDN, dependency installation or build for deployment.
 - Verify relevant changes and commit to main; check GitHub Actions and accurately report status. If access or verification is unavailable, say so.
 - Do not alter unrelated textbook content or duplicate prior explanations.
+
+## Documentation visual style
+Follow DESIGN.md: Apple Developer Documentation-inspired restrained technical reading layout, system fonts, compact chapter tree, page-local outline on wide displays, inline AI markers. Preserve zero dependencies and existing functionality.
