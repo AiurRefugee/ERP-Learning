@@ -8,3 +8,5 @@ Reference: Apple Developer Documentation (https://developer.apple.com/documentat
 - Text headings and actual content lead the design. No marketing hero, gradients, decorative cards or extra UI bars.
 - Inline AI superscript opens the right-side modal without reflow; one vertical scrolling region; wide tables scroll horizontally. Preserve all textbook data and step-by-step demos.
 - All presentation and interaction remain native HTML, CSS, JavaScript, MathML, SVG and Web Components. No external asset or build dependency.
+
+- Underline annotated source text with a restrained blue line. Both the text and AI superscript open the same dialog; preserve source text selection and keyboard access.

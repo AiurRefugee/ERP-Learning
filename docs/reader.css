@@ -42,3 +42,9 @@ html.note-open{overflow:hidden!important;scrollbar-gutter:auto;scrollbar-width:n
 @media(max-width:390px){main{padding-inline:16px}article h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{header,#outline,#page-toc,.pager,.skip,learning-note{display:none!important}main{margin:0!important;padding:0}article{max-width:none}}
+
+/* Annotated source text: only decoration changes; original typography is preserved. */
+.ai-note-text{cursor:pointer;text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-skip-ink:auto}
+.ai-note-text:hover,.ai-note-text:focus-visible{color:var(--accent);text-decoration-thickness:2px}
+.ai-note-text:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media print{.ai-note-text{color:inherit;text-decoration:none}}

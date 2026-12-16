@@ -13,3 +13,5 @@ Whenever the user asks an ERP textbook-related learning question, answer it and 
 
 ## Documentation visual style
 Follow DESIGN.md: Apple Developer Documentation-inspired restrained technical reading layout, system fonts, compact chapter tree, page-local outline on wide displays, inline AI markers. Preserve zero dependencies and existing functionality.
+
+- For a precise phrase annotation, wrap the original phrase in a span with class ai-note-text immediately before its learning-note. Both the underlined phrase and AI superscript must open the same dialog. Do not change the original wording.

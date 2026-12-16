@@ -49,10 +49,52 @@ class LearningNote extends HTMLElement {
     root.querySelector('strong').textContent=this.dataset.title||'AI 学习笔记';
     this.panel=panel;
     trigger.setAttribute('aria-label','打开 AI 学习笔记：'+(this.dataset.title||'补充讲解'));
-    trigger.addEventListener('click',()=>{if(!panel.open){lockReaderScroll();try{panel.showModal()}catch(error){unlockReaderScroll();throw error}this.setAttribute('open','');trigger.setAttribute('aria-expanded','true');root.querySelector('.close').focus({preventScroll:true});}});
+    // A text range immediately before the note and its AI marker share one dialog.
+    // Authors may explicitly wrap a phrase in .ai-note-text; otherwise wrap the
+    // preceding inline siblings, stopping at another note or block boundary.
+    let textTrigger=this.previousElementSibling;
+    if(!textTrigger?.classList.contains('ai-note-text') || textTrigger!==this.previousSibling){
+      const nodes=[];
+      for(let n=this.previousSibling;n;n=n.previousSibling){
+        if(n.nodeType===Node.ELEMENT_NODE && (n.matches('learning-note,.ai-note-text,a,button,input,select,textarea,p,div,ul,ol,table,figure,br') || n.querySelector('a,button,input,select,textarea,learning-note')))break;
+        nodes.unshift(n);
+      }
+      if(nodes.some(n=>n.textContent.trim())){
+        textTrigger=document.createElement('span');
+        textTrigger.className='ai-note-text';
+        this.before(textTrigger);
+        nodes.forEach(n=>textTrigger.append(n));
+      }else{textTrigger=null}
+    }
+    let opener=trigger;
+    const openNote=(source)=>{
+      if(panel.open)return;
+      opener=source;
+      lockReaderScroll();
+      try{panel.showModal()}catch(error){unlockReaderScroll();throw error}
+      this.setAttribute('open','');
+      trigger.setAttribute('aria-expanded','true');
+      textTrigger?.setAttribute('aria-expanded','true');
+      root.querySelector('.close').focus({preventScroll:true});
+    };
+    trigger.addEventListener('click',()=>openNote(trigger));
+    if(textTrigger){
+      textTrigger.setAttribute('role','button');
+      textTrigger.tabIndex=0;
+      textTrigger.setAttribute('aria-haspopup','dialog');
+      textTrigger.setAttribute('aria-expanded','false');
+      textTrigger.title='打开 AI 学习笔记';
+      textTrigger.addEventListener('click',()=>{
+        if(window.getSelection()?.toString())return;
+        openNote(textTrigger);
+      });
+      textTrigger.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();openNote(textTrigger)}
+      });
+    }
     root.querySelector('.close').addEventListener('click',()=>panel.close());
     panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();}});
-    panel.addEventListener('close',()=>{this.removeAttribute('open');if(!document.querySelector('learning-note[open]'))unlockReaderScroll();trigger.setAttribute('aria-expanded','false');if(!this.hidden)trigger.focus({preventScroll:true});});
+    panel.addEventListener('close',()=>{this.removeAttribute('open');if(!document.querySelector('learning-note[open]'))unlockReaderScroll();trigger.setAttribute('aria-expanded','false');textTrigger?.setAttribute('aria-expanded','false');if(!this.hidden&&opener.isConnected)opener.focus({preventScroll:true});});
   }
   close(){if(this.panel?.open)this.panel.close()}
 }
