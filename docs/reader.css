@@ -7,6 +7,13 @@ main{margin-left:var(--rail);padding:64px clamp(28px,6vw,100px) 80px;min-width:0
 @media(max-width:780px){:root{--rail:min(340px,88vw);--header:56px}header{padding:0 12px;gap:10px}.top-title{display:none}.brand{flex:1}#outline-toggle{display:block}aside{display:none;z-index:4;box-shadow:8px 0 30px #0002}aside.open{display:block}main{margin:0;padding:34px 20px 60px}article{font-size:16px}article h2{font-size:24px}}@media print{header,aside,.pager,.skip{display:none}main{margin:0;padding:0}article{max-width:none}}
 
 learning-note h2{font-size:23px!important;margin:16px 0!important}learning-note h3{font-size:19px!important;margin:24px 0 12px!important}learning-note p,learning-note table{font-weight:400}learning-note .table-scroll{max-width:100%}learning-note mrp-demo{font-weight:400}
-html{scrollbar-gutter:stable}html.note-open{overflow:hidden}
+html{scrollbar-gutter:stable;--scroll-thumb:#b9b9c0;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+@media(prefers-color-scheme:dark){html{--scroll-thumb:#53535b}}
+html.note-open{overflow:hidden!important;scrollbar-gutter:auto;scrollbar-width:none}
+html.note-open::-webkit-scrollbar{display:none}
+html.note-open body{overflow:hidden;overscroll-behavior:none}
+html.note-open #outline{overflow:hidden;scrollbar-width:none}
+learning-note .table-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+
 @media print{learning-note{display:none!important}}
 

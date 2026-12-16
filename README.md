@@ -18,3 +18,7 @@ GitHub Pages 工作流直接发布 docs/；仅当 docs/index.html 不存在时�
 - 公式转换为原生 MathML，并保留 TeX annotation；转换失败的公式保留原始 TeX，不静默丢失。
 - 旧 DeepTutor 与旧构建脚本不参与日常发布；迁移脚本仅用于一次性迁移。
 - 公开托管前请确认教材版权授权，扫描转写未逐页人工校勘。
+
+## 持续学习维护
+
+后续 AI 学习问答自动归档到对应教材位置；计算过程默认制作可逐步播放的原生 JS 演示。详细维护规则见 [AGENTS.md](AGENTS.md)。
