@@ -43,6 +43,7 @@ function revealMRP(d,step){
 if(typeof module!=='undefined')module.exports={calculateMRP,buildMRPSteps,revealMRP};
 if(typeof HTMLElement!=='undefined'){
 class MRPDemo extends HTMLElement{
+ disconnectedCallback(){this.pause?.()}
  connectedCallback(){
   if(this.shadowRoot)return;
   const root=this.attachShadow({mode:'open'});
@@ -61,7 +62,100 @@ class MRPDemo extends HTMLElement{
   let step=0;
   const inputs=[...root.querySelectorAll('input')];
   const read=()=>{const d={gross:[],scheduled:[]};for(const input of inputs){const value=Math.min(Number(input.max),Math.max(0,Math.floor(Number(input.value)||0)));const k=input.dataset.key;if(input.dataset.i!==undefined)d[k][Number(input.dataset.i)]=value;else d[k]=value;}return d;};
+  const find=s=>root.querySelector(s);
+  const max=defaults.gross.length*PHASES.length;
+  let timer,baseline=defaults;
+  const load=d=>inputs.forEach(input=>{
+    const {key,i}=input.dataset;
+    input.value=i===undefined?d[key]:d[key][Number(i)]
+  });
+  const restore=()=>{
+    try{
+      const saved=JSON.parse(localStorage.getItem('erp.study.mrp'));
+      if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=max){
+        load(saved.d);step=saved.step;
+      }
+    }catch{}
+  };
+  find('.params').insertAdjacentHTML('beforebegin',`
+    <style>
+      .modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+      select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);padding:8px;max-width:100%}
+      .challenge{background:var(--side);padding:12px}.challenge input{width:100px;margin:0 8px}
+      .delta{color:var(--accent)}.compare{margin:12px 0}
+      .results th:first-child{position:sticky;left:0;background:var(--side);z-index:1}
+      @media(max-width:550px){.lab{padding:10px}.controls button{padding:7px}}
+    </style>
+    <div class="modes">
+      <select aria-label="加载实验情景" class="scenario"><option value="">加载情景…</option><option>教材原例</option><option>到货推迟两期</option><option>第 4 期追加 20 件</option><option>安全库存 10 件</option><option>提前期增至 6 期</option><option>最小订货量 20 件</option></select>
+      <button class="base">设为对比基准</button><button class="compareBtn">对比结果</button>
+    </div><div class="compare" hidden></div>`);
+  find('.controls').insertAdjacentHTML('afterend',`
+    <div class="modes"><button class="auto">自动播放</button>
+      <select class="speed" aria-label="播放速度"><option value="3200">0.5×</option><option selected value="1600">1×</option><option value="800">2×</option><option value="400">4×</option></select>
+      <button class="predict">练习下一步</button></div>
+    <form class="challenge" hidden><b></b><p></p><input type="number" required aria-label="预测结果"><button>核对</button><div role="status"></div></form>`);
+  const ask=find('.challenge'),auto=find('.auto'),compare=find('.compare');
+  function stop(){clearInterval(timer);timer=null;auto.textContent='自动播放'}
+  this.pause=stop;
+  this.sync=()=>{stop();restore();render()};
+  function play(){
+    stop();
+    if(step===max)step=0;
+    render();auto.textContent='暂停';
+    timer=setInterval(()=>{
+      if(!this.isConnected||!this.getClientRects().length||document.hidden)return stop();
+      step++;render();if(step===max)stop()
+    },Number(find('.speed').value))
+  }
+  auto.onclick=()=>timer?stop():play();
+  find('.speed').onchange=()=>{if(timer)play()};
+  find('.scenario').onchange=e=>{
+    const d=structuredClone(defaults);
+    switch(e.target.selectedIndex){
+      case 0:return;
+      case 2:d.scheduled[2]=0;d.scheduled[4]=30;break;
+      case 3:d.gross[3]+=20;break;
+      case 4:d.safety=10;break;
+      case 5:d.lead=6;break;
+      case 6:d.moq=20;break;
+    }
+    stop();step=0;load(d);render()
+  };
+  find('.predict').onclick=()=>{
+    stop();if(!ask.hidden){ask.hidden=true;return}
+    if(step===max){step=0;render()}
+    const next=buildMRPSteps(read()).steps[step];
+    ask.hidden=false;compare.hidden=true;
+    ask.querySelector('b').textContent='时区 '+next.period+' · '+next.title;
+    ask.querySelector('p').textContent=next.formula+(next.key==='release'?'（无需下达请填 0）':'');
+    const field=ask.querySelector('input'),info=ask.querySelector('[role=status]');
+    info.textContent='';field.value='';field.focus();
+    ask.onsubmit=e=>{
+      e.preventDefault();
+      if(Number(field.value)!==(next.value??0)){info.textContent='再试一次，检查本期供需和上期结余。也可点击“播放一步”查看解法。';return}
+      step++;render();find('.explain').prepend('回答正确。')
+    }
+  };
+  find('.base').onclick=()=>{
+    baseline=read();compare.hidden=false;compare.textContent='当前参数已设为基准，修改参数后点击“对比结果”。'
+  };
+  find('.compareBtn').onclick=()=>{
+    stop();ask.hidden=true;
+    const a=calculateMRP(baseline),b=calculateMRP(read());
+    compare.hidden=false;
+    compare.innerHTML='<b>基准 → 当前 · 完整计算</b><div class="scroll"><table><thead><tr><th>时区</th><th>净需求</th><th>计划接收</th><th>计划下达量</th><th>期末库存</th></tr></thead><tbody>'+
+      a.rows.map((r,i)=>'<tr><th>'+r.period+'</th>'+['net','receipt','releases','stock'].map(k=>{
+        const x=k==='releases'?a.releases[i]:r[k],y=k==='releases'?b.releases[i]:b.rows[i][k];
+        return x===y?'<td>'+x+'</td>':'<td class="delta">'+x+' → '+y+'</td>'
+      }).join('')+'</tr>').join('')+'</tbody></table></div>计划起点前需下达 '+[a,b].map(v=>v.exceptions.reduce((s,e)=>s+e.quantity,0)).join(' → ')+' 件'
+  };
+  restore();
+
   const render=()=>{
+    ask.hidden=true;compare.hidden=true;
+    try{localStorage.setItem('erp.study.mrp',JSON.stringify({step,d:read()}))}catch{}
+
     const d=read(),state=revealMRP(d,step),{result,steps,known,releases:rels,releaseKnown,current}=state,rows=result.rows;
     const total=steps.length,period=current?.period||0,phase=current?PHASES.indexOf(current.key):-1;
     const visible=rows.filter(r=>known.has(r.period+':stock'));
@@ -93,8 +187,8 @@ class MRPDemo extends HTMLElement{
     const exceptions=result.exceptions.filter(e=>known.has(e.receiptPeriod+':release'));
     root.querySelector('.summary').textContent='累计计划接收：'+rows.filter(r=>known.has(r.period+':receipt')).reduce((s,r)=>s+r.receipt,0)+' 件'+(r?' · 当前预计库存：'+r.stock+' 件':'')+(exceptions.length?' · 计划异常：'+exceptions.map(e=>e.quantity+' 件需在时区 '+e.period+' 下达（超出计划起点）').join('；'):'');
   };
-  inputs.forEach(input=>{input.addEventListener('input',()=>{step=0;render()});input.addEventListener('change',()=>{input.value=Math.min(Number(input.max),Math.max(0,Math.floor(Number(input.value)||0)));render()})});
-  root.querySelector('.controls').addEventListener('click',e=>{switch(e.target.dataset.action){case 'prev':step=Math.max(0,step-1);break;case 'next':step=Math.min(defaults.gross.length*PHASES.length,step+1);break;case 'all':step=defaults.gross.length*PHASES.length;break;case 'reset':inputs.forEach(input=>{const k=input.dataset.key;input.value=input.dataset.i===undefined?defaults[k]:defaults[k][Number(input.dataset.i)]});step=0;break;default:return;}render()});
+  inputs.forEach(input=>{input.addEventListener('input',()=>{stop();find('.scenario').selectedIndex=0;step=0;render()});input.addEventListener('change',()=>{input.value=Math.min(Number(input.max),Math.max(0,Math.floor(Number(input.value)||0)));render()})});
+  root.querySelector('.controls').addEventListener('click',e=>{stop();switch(e.target.dataset.action){case 'prev':step=Math.max(0,step-1);break;case 'next':step=Math.min(defaults.gross.length*PHASES.length,step+1);break;case 'all':step=defaults.gross.length*PHASES.length;break;case 'reset':find('.scenario').selectedIndex=0;baseline=defaults;inputs.forEach(input=>{const k=input.dataset.key;input.value=input.dataset.i===undefined?defaults[k]:defaults[k][Number(input.dataset.i)]});step=0;break;default:return;}render()});
   render();
  }
 }

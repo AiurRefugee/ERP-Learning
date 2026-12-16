@@ -48,3 +48,59 @@ html.note-open{overflow:hidden!important;scrollbar-gutter:auto;scrollbar-width:n
 .ai-note-text:hover,.ai-note-text:focus-visible{color:var(--accent);text-decoration-thickness:2px}
 .ai-note-text:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 @media print{.ai-note-text{color:inherit;text-decoration:none}}
+
+/* Study overlays use the reader palette. Only the body of a sheet scrolls. */
+.study-action,.term-link,.study-sheet button,.study-pick button{
+  border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0
+}
+.study-action{font-size:14px;white-space:nowrap;padding:6px 0}
+.study-action:hover,.study-sheet button:hover{text-decoration:underline}
+.study-entry{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 24px;line-height:1.4}
+.study-entry button{font-size:13px}
+.term-link{color:inherit;text-decoration:underline dotted var(--muted);text-underline-offset:.24em;display:inline}
+.term-link:hover,.term-link:focus{color:var(--accent)}
+.study-sheet{
+  position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(490px,100vw);height:100dvh;
+  max-width:100vw;max-height:100dvh;border:0;border-left:1px solid var(--line);background:var(--bg);
+  color:var(--ink);box-shadow:-8px 0 36px #0001;overflow:hidden;font:400 15px/1.7 var(--font)
+}
+.study-sheet[open]{display:flex;flex-direction:column}
+.study-sheet::backdrop{background:#10152233}
+.study-sheet[data-view=lab]{width:min(900px,100vw)}
+.study-sheet[data-view=search]{width:min(620px,100vw)}
+.study-sheet[data-view=term]{width:min(390px,100vw);height:fit-content;max-height:min(85dvh,600px);margin:auto;border:1px solid var(--line)}
+.study-sheet.full{width:100vw}
+.study-bar{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:12px 22px}
+.study-bar b{flex:1;font-size:16px}
+.study-bar button{min-height:36px}
+.study-body{padding:22px 24px max(32px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;scrollbar-width:thin}
+.study-body h2{font-size:23px;line-height:1.4;margin:0 0 12px}
+.study-body h3{font-size:14px;margin:26px 0 8px}
+.study-body small,.study-body .muted{display:block;color:var(--muted);font-size:13px}
+.study-body p{margin:10px 0 16px;white-space:pre-line}
+.study-body .row{display:block;width:100%;border-bottom:1px solid var(--line);padding:13px 0;text-align:left;line-height:1.5}
+.study-body .row:hover{color:var(--accent)}
+.study-body .row span{color:var(--ink);display:block;font-size:14px;margin-top:4px}
+.study-body input:not([type=radio]),.study-body textarea,.study-body select{
+  width:100%;padding:10px 12px;background:var(--side);color:var(--ink);border:1px solid var(--line);font:400 16px/1.5 var(--font);border-radius:4px
+}
+.study-body label{display:block;margin:10px 0}
+.study-body .primary{padding:8px 16px;color:var(--bg);background:var(--accent);border-radius:4px}
+.study-body .actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:16px 0}
+.study-body blockquote{margin:12px 0;padding:4px 14px;border-left:2px solid var(--accent);white-space:pre-wrap}
+.study-body details{margin:16px 0}
+.study-body summary{cursor:pointer;color:var(--accent)}
+.study-pick{position:fixed;inset:auto;margin:0;padding:10px 14px;border:1px solid var(--line);box-shadow:0 4px 20px #0002;background:var(--bg);font-size:14px}
+.study-pick:popover-open{display:flex;gap:14px}
+.study-resume{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:12px}
+.study-resume:empty{display:none}
+.study-flag{font-size:11px;color:var(--accent);margin-left:6px}
+::highlight(study-lines){background:#ffd65566;color:inherit}
+::highlight(study-match){background:#58afff55;color:inherit}
+.study-found{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:780px){
+  header{gap:12px;padding:0 12px}.brand{font-size:16px}
+  .study-action{font-size:13px}.study-body{padding:18px}.study-bar{padding:8px 16px}
+  .study-entry{gap:12px;margin-bottom:16px}
+}
+@media print{.study-entry,.study-action,.study-pick,.study-sheet{display:none!important}.term-link{text-decoration:none}}

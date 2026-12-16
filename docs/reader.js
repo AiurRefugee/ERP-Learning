@@ -70,6 +70,7 @@ class LearningNote extends HTMLElement {
     const openNote=(source)=>{
       if(panel.open)return;
       opener=source;
+      this.querySelector('mrp-demo')?.sync?.();
       lockReaderScroll();
       try{panel.showModal()}catch(error){unlockReaderScroll();throw error}
       this.setAttribute('open','');
@@ -122,7 +123,8 @@ const tocTitle=document.createElement('div');tocTitle.className='toc-title';tocT
 const pageLinks=[];
 const sections=[...document.querySelectorAll('article h2[id],article h3[id],article h4[id]')].filter(h=>!h.closest('learning-note'));
 const major=sections.filter(h=>h.tagName==='H2');
-for(const h of (major.length>=2?major:sections)){
+const outlineHeadings=sections.filter(h=>h.tagName==='H2'||/^\d+\.\d+/.test(h.textContent.trim())||major.length<2);
+for(const h of outlineHeadings){
   const a=document.createElement('a');a.href='#'+h.id;
   const copy=h.cloneNode(true);copy.querySelectorAll('learning-note').forEach(n=>n.remove());a.textContent=copy.textContent.trim();
   toc.append(a);pageLinks.push(a);
@@ -136,3 +138,11 @@ function markLinks(items){
 let pending=false;
 function active(){markLinks([...outline.querySelectorAll('.sub')]);markLinks(pageLinks)}
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;active()})}},{passive:true});active();
+
+// Load the native study tools after the original reader has initialized.
+for (const file of ['study-data.js','study.js']) {
+  const script=document.createElement('script');
+  script.async=false;
+  script.src=file;
+  document.head.append(script);
+}
