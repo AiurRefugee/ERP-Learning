@@ -20,3 +20,21 @@ assert.ok(c.includes('<mrp-demo'));
 assert.ok(c.includes('src="mrp.js"'));
 assert.equal((c.match(/<learning-note\b/g)||[]).length,2);
 console.log('21 committed static chapters, local scripts and MRP component verified');
+
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+assert.equal(manifest.display,'standalone');
+assert.equal(manifest.scope,'./');
+assert.ok(fs.existsSync(path.join(root,manifest.start_url)));
+for(const n of [180,192,512]){
+ const icon=fs.readFileSync(path.join(root,'icons','icon-'+n+'.png'));
+ assert.equal(icon.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(icon.readUInt32BE(16),n);
+ assert.equal(icon.readUInt32BE(20),n);
+ if(n!==180)assert.ok(manifest.icons.some(i=>i.src==='icons/icon-'+n+'.png'&&i.sizes===n+'x'+n));
+}
+for(const name of [...chapters,'index.html']){
+ const html=fs.readFileSync(path.join(root,name),'utf8');
+ assert.ok(html.includes('rel="manifest" href="manifest.webmanifest"'),name+': missing manifest');
+ assert.ok(html.includes('rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"'),name+': missing touch icon');
+}
+console.log('PWA manifest and icons verified for all 22 pages');

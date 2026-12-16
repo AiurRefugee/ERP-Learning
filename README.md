@@ -22,3 +22,7 @@ GitHub Pages 工作流直接发布 docs/；仅当 docs/index.html 不存在时�
 ## 持续学习维护
 
 后续 AI 学习问答自动归档到对应教材位置；计算过程默认制作可逐步播放的原生 JS 演示。详细维护规则见 [AGENTS.md](AGENTS.md)。
+
+## 手机桌面安装
+
+使用 HTTPS 网站，iPhone 在 Safari 分享菜单选择“添加到主屏幕”，Android 在 Chrome 菜单选择“安装应用”或“添加到主屏幕”。应用采用 standalone 显示模式，使用本地图标及 manifest；没有 Service Worker、Cache API 或离线缓存功能，手机安装后仍需联网阅读。
