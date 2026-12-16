@@ -240,6 +240,7 @@ async function loadBook(){
   }
   return pages.map(s=>{
     const template=document.createElement('template');template.innerHTML=s;
+    all('learning-note',template.content).forEach(note=>note.remove());
     return blocks(template.content).map(b=>b.textContent)
   })
 }
@@ -253,7 +254,7 @@ function search(q=''){
     const terms=studyTerms.map((t,i)=>[t,i]).filter(([t])=>t.slice(0,3).some(w=>w.toLowerCase().includes(query)));
     const aliases=[query,...terms.filter(([t])=>t.slice(0,3).some(w=>w.toLowerCase()===query)).flatMap(([t])=>t.slice(0,3).filter(Boolean).map(w=>w.toLowerCase()))];
     const matches=s=>aliases.some(w=>s.toLowerCase().includes(w));
-    const extras=[['lab','实验 · MRP 逐步计算'],['ai:0','AI · 时段式 MRP 的前提与假设'],['ai:1','AI · 表 2.2 的逐时区计算 MRP']];
+    const extras=[['lab','实验 · MRP 逐步计算'],['ai:0','AI · 时段式 MRP 的前提与假设'],['ai:1','AI · 表 2.2 的逐时区计算 MRP'],['ai:2','AI · 为什么说 ERP 已死？ERP is Dead、ERP II 与协同商务']];
     out.innerHTML=extras.filter(([,label])=>matches(label)).map(([k,label])=>row(k,label)).join('')+
       (query?terms.map(([t,i])=>row('term:'+i,'术语 · '+termName(t))).join(''):'');
     if(!query){status.textContent='输入关键词检索 21 章 · ⌘ K / Ctrl K';return}

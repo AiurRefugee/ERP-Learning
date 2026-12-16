@@ -18,7 +18,11 @@ for(const name of [...chapters,'index.html']){
 const c=fs.readFileSync(path.join(root,'chapter-02.html'),'utf8');
 assert.ok(c.includes('<mrp-demo'));
 assert.ok(c.includes('src="mrp.js"'));
-assert.equal((c.match(/<learning-note\b/g)||[]).length,2);
+for(const anchor of ['s-2-2-2','s-2-2-3','h-19']){
+  assert.ok(c.includes('id="'+anchor+'"'));
+  assert.ok(c.includes('<learning-note data-anchor="'+anchor+'"'));
+}
+assert.ok(c.includes('ERP is Dead—Long Live ERP II</span><learning-note data-anchor="h-19"'));
 console.log('21 committed static chapters, local scripts and MRP component verified');
 
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
@@ -38,3 +42,4 @@ for(const name of [...chapters,'index.html']){
  assert.ok(html.includes('rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"'),name+': missing touch icon');
 }
 console.log('PWA manifest and icons verified for all 22 pages');
+
