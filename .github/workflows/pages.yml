@@ -1,8 +1,8 @@
-name: Build and publish textbook reader
+name: Publish static textbook
 on:
   push:
     branches: [main]
-    paths: ['Obsidian/ERP/**','images/**','reader/**','learning-notes/**','.github/workflows/pages.yml']
+    paths: ['docs/**','reader/migrate_static.py','reader/verify-static.cjs','.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,35 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ ! -f docs/index.html ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.needed == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: steps.check.outputs.needed == 'true'
+        run: |
+          pip install -r reader/requirements.txt latex2mathml==3.78.1
+          python reader/migrate_static.py
+          python reader/smoke.py
+          node reader/mrp.test.cjs
+          node reader/verify-static.cjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs
+          git commit -m "Commit standalone HTML textbook and native MathML"
+          git push origin HEAD:main
   publish:
+    needs: migrate
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -20,17 +48,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -r reader/requirements.txt
-      - run: python reader/build.py
-      - run: python reader/smoke.py
-      - run: node reader/mrp.test.cjs
+      - run: test -f docs/index.html
+      - run: node reader/verify-static.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: output
+          path: docs
       - id: deployment
         uses: actions/deploy-pages@v4
