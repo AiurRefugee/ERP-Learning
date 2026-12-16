@@ -43,3 +43,25 @@ for(const name of [...chapters,'index.html']){
 }
 console.log('PWA manifest and icons verified for all 22 pages');
 
+
+// The chapter-end activities use native details, independent of the popover quizzes.
+const counts=[[10,1],[13,9],[3,4],[7,18],[8,34],[17,17],[13,21],[35,43],[10,36],[16,20],[4,4],[10,5],[19,4],[2,0],[15,5],[11,2],[32,10],[4,1],[12,0],[37,0],[0,0]];
+let total=0,graded=0;
+for(const [i,[thought,practice]] of counts.entries()){
+ const name='chapter-'+String(i+1).padStart(2,'0')+'.html';
+ const source=fs.readFileSync(path.join(root,name),'utf8');
+ const items=[...source.matchAll(/<section class="exercise" id="([^"]+)" [^>]*data-key="([A-E]*)">([\s\S]*?)<\/section>/g)];
+ assert.equal(items.length,thought+practice,name);
+ items.forEach(([,id,key,inner],j)=>{
+   assert.equal(id,j<thought?'think-'+(j+1):'ex-'+(j-thought+1),name);
+   assert.ok(inner.includes('<details class="solution"><summary>查看参考答案</summary>'),id);
+   assert.match(inner,/class="solution-text">.{6,}<\/div><\/details>/);
+   assert.ok(inner.includes('class="exercise-source"'));
+   if(key){assert.ok(inner.includes('<strong>'+[...key].join('、')+'</strong>'));graded++}
+   total++;
+ });
+}
+assert.equal(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'chapter-01.html'),'utf8'));
+assert.ok(c.includes('id="modern-erp"'));
+assert.ok(fs.existsSync(path.join(root,'exercises.js')));
+console.log(total,'questions with collapsed solutions,',graded,'marked choices');

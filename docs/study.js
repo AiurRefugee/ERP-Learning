@@ -12,7 +12,7 @@ const links=all('.chapter-link'),titles=links.map((a,i)=>{
 });
 const title=n=>String(n).padStart(2,'0')+'　'+titles[n-1];
 const blocks=root=>all('h1,h2,h3,h4,h5,h6,p,li,tr,figcaption,pre,blockquote',root)
-  .filter(b=>!b.closest('learning-note,.source,.pager')&&!b.querySelector('p,li,tr'));
+  .filter(b=>!b.closest('learning-note,.source,.pager,.solution,.response')&&!b.querySelector('p,li,tr'));
 const parts=blocks(article);
 const memory=new Map(), key=k=>'erp.study.'+k;
 function get(k,fallback){
@@ -69,7 +69,10 @@ function leave(fn){if(dialog.open){afterClose=fn;dialog.close()}else fn()}
 function go(n,i=0,word='',offset=0){
   leave(()=>{
     if(n!==ch){location.href=file(n)+'#read='+i+'&q='+encodeURIComponent(word)+'&offset='+offset;return}
-    const b=parts[i]||head;
+    const raw=parts[i]||head;
+    const b=raw.hidden ? raw.closest('.exercise')||raw : raw;
+    const disclosure=b.closest('details');
+    if(disclosure)disclosure.open=true;
     window.scrollTo({top:b.getBoundingClientRect().top+scrollY-88+offset,behavior:'instant'});
     b.classList.add('study-found');setTimeout(()=>b.classList.remove('study-found'),1800);
     if(word){
@@ -103,6 +106,7 @@ updateResume();
 function currentIndex(){
   let i=0;
   for(let k=0;k<parts.length;k++){
+    if(!parts[k].getClientRects().length)continue;
     if(parts[k].getBoundingClientRect().top>105)break;
     i=k;
   }
@@ -124,8 +128,7 @@ const inline=document.createElement('div');inline.className='study-entry';
 inline.innerHTML=['related','quiz','practice',...([2,8,9].includes(ch)?['lab']:[])].map(k=>action(k,tools[k],'study-action')).join('');
 head.after(inline);
 $('header').insertAdjacentHTML('beforeend',action('search','搜索','study-action')+action('home','学习','study-action'));
-const quizHead=sections.find(h=>/^(思考题|习题)/.test(h.textContent.trim()));
-if(quizHead)quizHead.insertAdjacentHTML('afterend',action('quiz','开始本章自测 →','study-action'));
+
 if(ch===9)$('#s-9-2')?.insertAdjacentHTML('afterend',action('lab','▷  打开 MRP 逐步计算实验','study-action'));
 const allSearch=document.createElement('button');
 allSearch.className='study-action';allSearch.hidden=true;filter.after(allSearch);
@@ -168,7 +171,7 @@ function annotate(){
   const seen=new Set();
   for(const p of parts){
     if(p.matches('h1,h2,h3,h4')){seen.clear();continue}
-    if(!p.matches('p,li'))continue;
+    if(!p.matches('p,li')||p.closest('.exercise'))continue;
     const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
     for(const node of nodes){

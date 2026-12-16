@@ -150,132 +150,188 @@
 <p>操作数据是管理和控制企业运作的基础。将这些数据装入计算机的先后次序，由计划使用它们的时间来确定。一般来说，物料代码应当首先装入，然后是物料清单，工艺路线应在装入物料清单期间或恰在其后装入。工作中心是工艺路线信息的一部分，应在用到它们之前装入。</p>
 <p><img alt="图标" loading="lazy" src="images/04_基础数据——企业运营的关键/image_003.jpg"/></p>
 <h2 id="h-19">思考题</h2>
-<ol>
-<li>
-<p>物料主文件中包括哪些信息？</p>
-</li>
-<li>
-<p>什么是物料清单？在 ERP 环境下，物料清单的准确度至少应为多少？</p>
-</li>
-<li>
-<p>物料清单不准确会造成什么问题？</p>
-</li>
-<li>
-<p>工艺路线的内容和作用是什么？工艺路线的准确度至少应为多少？如何维护工艺路线？</p>
-</li>
-<li>
-<p>工作中心的内容和作用是什么？如何维护工作中心？</p>
-</li>
-<li>
-<p>加工提前期由哪几类时间构成？</p>
-</li>
-<li>
-<p>建立初始的数据环境一般经过哪些步骤？</p>
-</li>
-</ol>
+<div class="exercise-set"><div class="exercise-info">共 7 题 · 参考解答为学习补充，非原书答案</div>
+<section class="exercise" id="think-1" aria-label="思考题 1" data-key="">
+<div class="exercise-label">思考题 1</div>
+<div class="exercise-source"><p>物料主文件中包括哪些信息？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">唯一代码、名称规格、单位、来源、计划员、提前期、批量、安全库存、成本与状态等。</div></details>
+</section>
+<section class="exercise" id="think-2" aria-label="思考题 2" data-key="">
+<div class="exercise-label">思考题 2</div>
+<div class="exercise-source"><p>什么是物料清单？在 ERP 环境下，物料清单的准确度至少应为多少？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">BOM 记录父子关系、单位用量及生效条件。教材要求准确度至少 98%。</div></details>
+</section>
+<section class="exercise" id="think-3" aria-label="思考题 3" data-key="">
+<div class="exercise-label">思考题 3</div>
+<div class="exercise-source"><p>物料清单不准确会造成什么问题？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">漏件导致缺料，多列导致积压，用量错误还会传导到采购、工单齐套与成本滚算。</div></details>
+</section>
+<section class="exercise" id="think-4" aria-label="思考题 4" data-key="">
+<div class="exercise-label">思考题 4</div>
+<div class="exercise-source"><p>工艺路线的内容和作用是什么？工艺路线的准确度至少应为多少？如何维护工艺路线？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">列明工序顺序、工作中心、准备和加工时间，供排程、负荷与成本计算。准确度至少 98%，由工艺部门结合现场反馈维护。</div></details>
+</section>
+<section class="exercise" id="think-5" aria-label="思考题 5" data-key="">
+<div class="exercise-label">思考题 5</div>
+<div class="exercise-source"><p>工作中心的内容和作用是什么？如何维护工作中心？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">记录资源数量、日历、班次、利用率、效率及排队时间。按设备人员变更和实际产出定期修订，供负荷校验。</div></details>
+</section>
+<section class="exercise" id="think-6" aria-label="思考题 6" data-key="">
+<div class="exercise-label">思考题 6</div>
+<div class="exercise-source"><p>加工提前期由哪几类时间构成？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">排队、准备、加工、等待和移动。排队发生在开工前，等待通常在完工后。</div></details>
+</section>
+<section class="exercise" id="think-7" aria-label="思考题 7" data-key="">
+<div class="exercise-label">思考题 7</div>
+<div class="exercise-source"><p>建立初始的数据环境一般经过哪些步骤？</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">明确责任和编码，清理主数据，建立物料、工作中心、路线和 BOM，盘点并导入未结单据，最后试算核对。</div></details>
+</section>
+</div>
 <p><img alt="图标" loading="lazy" src="images/04_基础数据——企业运营的关键/image_004.jpg"/></p>
 <h2 id="h-20">习题</h2>
-<ol>
-<li>一个公司完成生产控制所需的数据准确度最低是()。</li>
-</ol>
-<p>A. 80% B. 85% C. 90% D. 95%</p>
-<ol start="2">
-<li>物料代码的作用是( )。</li>
-</ol>
+<div class="exercise-set"><div class="exercise-info">共 18 题 · 参考解答为学习补充，非原书答案</div>
+<section class="exercise" id="ex-1" aria-label="习题 1" data-key="D">
+<div class="exercise-label">习题 1</div>
+<div class="exercise-source"><p>一个公司完成生产控制所需的数据准确度最低是()。</p>
+<p>A. 80% B. 85% C. 90% D. 95%</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> 选项中 95% 为基础门槛，BOM 和路线另有更高要求。</div></details>
+</section>
+<section class="exercise" id="ex-2" aria-label="习题 2" data-key="B">
+<div class="exercise-label">习题 2</div>
+<div class="exercise-source"><p>物料代码的作用是( )。</p>
 <p>A. 在工艺路线文件中识别工作中心</p>
 <p>B. 物料的唯一标识符</p>
 <p>C. 作为产品物料清单的一部分</p>
-<p>D. A 和 B</p>
-<ol start="3">
-<li>在公司中哪个部门应当负责发行新的物料代码和物料清单？(    )</li>
-</ol>
+<p>D. A 和 B</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>B</strong> 物料代码唯一标识物料，工作中心有自己的代码。</div></details>
+</section>
+<section class="exercise" id="ex-3" aria-label="习题 3" data-key="D">
+<div class="exercise-label">习题 3</div>
+<div class="exercise-source"><p>在公司中哪个部门应当负责发行新的物料代码和物料清单？(    )</p>
 <p>A. 生产部门 B. 市场部门</p>
-<p>C. 生产控制部门 D. 工程设计部门</p>
-<ol start="4">
-<li>一个自制的物料项目提前期是()。</li>
-</ol>
+<p>C. 生产控制部门 D. 工程设计部门</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> 由工程设计部门控制物料定义与设计结构的发布。</div></details>
+</section>
+<section class="exercise" id="ex-4" aria-label="习题 4" data-key="A">
+<div class="exercise-label">习题 4</div>
+<div class="exercise-source"><p>一个自制的物料项目提前期是()。</p>
 <p>A. 在物料主文件中为该物料项目指定并用于 MRP 系统中的时间</p>
 <p>B. 在工艺路线文件中完成所有的工序所用的时间</p>
 <p>C. 完成该物料项目实际使用时间</p>
-<p>D. 上述说法都对</p>
-<ol start="5">
-<li>如下哪一项可以指出制造一件产品所需要的子项物料及其数量？(    )</li>
-</ol>
+<p>D. 上述说法都对</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>A</strong> MRP 采用物料主文件中的计划提前期，单批实际耗时可能不同。</div></details>
+</section>
+<section class="exercise" id="ex-5" aria-label="习题 5" data-key="C">
+<div class="exercise-label">习题 5</div>
+<div class="exercise-source"><p>如下哪一项可以指出制造一件产品所需要的子项物料及其数量？(    )</p>
 <p>A. 工艺单</p>
 <p>B. 物料需求计划</p>
 <p>C. 物料清单</p>
-<p>D. 物料请购单</p>
-<ol start="6">
-<li>下面哪一项陈述是正确的? ( )</li>
-</ol>
+<p>D. 物料请购单</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>C</strong> BOM 直接列出组成及单位用量。</div></details>
+</section>
+<section class="exercise" id="ex-6" aria-label="习题 6" data-key="B">
+<div class="exercise-label">习题 6</div>
+<div class="exercise-source"><p>下面哪一项陈述是正确的? ( )</p>
 <p>A. 类似的产品可以用同样的物料代码来标识</p>
 <p>B. 一项物料有一个而且只有一个物料代码</p>
 <p>C. 相同的零件用在不同的物料清单中则有不同的零件号</p>
-<p>D. 一项物料可以是父项，也可以是子项，但不能同时是二者</p>
-<p><img alt="插图" loading="lazy" src="images/04_基础数据——企业运营的关键/image_005.jpg"/></p>
-<ol start="8">
-<li>如下哪一项关于物料代码的陈述是正确的?()</li>
-</ol>
+<p>D. 一项物料可以是父项，也可以是子项，但不能同时是二者</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>B</strong> 同一物料在不同产品中复用同一代码。</div></details>
+</section>
+<section class="exercise" id="ex-7" aria-label="习题 7" data-key="">
+<div class="exercise-label">习题 7</div>
+<div class="exercise-source"><p class="exercise-ref">原稿仅留插图，题干缺失。可按图练习辨认父项与子项。</p><p><img alt="插图" loading="lazy" src="images/04_基础数据——企业运营的关键/image_005.jpg"/></p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text">原转写只保留结构图，无法确定题目要求。读图可知 A 的直接子件是 B、C，B 的直接子件是 D、E。A、B 是父件，B 兼作子件。</div></details>
+</section>
+<section class="exercise" id="ex-8" aria-label="习题 8" data-key="D">
+<div class="exercise-label">习题 8</div>
+<div class="exercise-source"><p>如下哪一项关于物料代码的陈述是正确的?()</p>
 <p>A. 将工作中心与工艺路线联系在一起</p>
 <p>B. 将产品与物料清单联系在一起</p>
 <p>C. 将产品与工作中心联系在一起的</p>
-<p>D. 物料的唯一的标识符</p>
-<ol start="9">
-<li>如下哪一项关于多层物料清单的陈述是正确的？( )</li>
-</ol>
+<p>D. 物料的唯一的标识符</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> 编码用来唯一标识物料。</div></details>
+</section>
+<section class="exercise" id="ex-9" aria-label="习题 9" data-key="A">
+<div class="exercise-label">习题 9</div>
+<div class="exercise-source"><p>如下哪一项关于多层物料清单的陈述是正确的？( )</p>
 <p>A. 多层物料清单是多个单层物料清单连接在一起得到的</p>
 <p>B. 多层物料清单用来描述最终产品</p>
 <p>C. 多层物料清单用于确定装配产品的选项与特征</p>
-<p>D. 多层物料清单用于描述车间作业的工艺路线</p>
-<ol start="10">
-<li>在以下物料清单的报告形式中，哪些是至关重要的？（）</li>
-</ol>
+<p>D. 多层物料清单用于描述车间作业的工艺路线</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>A</strong> 多层结构由多个直接父子关系逐层连接而成。</div></details>
+</section>
+<section class="exercise" id="ex-10" aria-label="习题 10" data-key="D">
+<div class="exercise-label">习题 10</div>
+<div class="exercise-source"><p>在以下物料清单的报告形式中，哪些是至关重要的？（）</p>
 <p>A. 单层物料清单、多层物料清单、单层反查物料清单和多层反查物料清单都是至关重要的</p>
 <p>B. 只有单层物料清单和多层物料清单是至关重要的</p>
 <p>C. 只有多层物料清单和多层反查物料清单是至关重要的</p>
-<p>D. 只有单层物料清单、多层物料清单和单层反查物料清单是至关重要的</p>
-<ol start="11">
-<li>在一个使用 ERP 的企业中，以下哪些关于数据准确性的陈述是正确的？( )</li>
-</ol>
+<p>D. 只有单层物料清单、多层物料清单和单层反查物料清单是至关重要的</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> 教材强调单层正查、多层正查及单层反查。多层反查使用相对较少。</div></details>
+</section>
+<section class="exercise" id="ex-11" aria-label="习题 11" data-key="A">
+<div class="exercise-label">习题 11</div>
+<div class="exercise-source"><p>在一个使用 ERP 的企业中，以下哪些关于数据准确性的陈述是正确的？( )</p>
 <p>A. 库存记录准确度达到 95%以上，物料清单准确度达到 98%以上，工艺路线准确度达到 98%以上</p>
 <p>B. 库存记录准确度达到 95%以上，物料清单准确度达到 95%以上，工艺路线准确度达到 95%以上</p>
 <p>C. 库存记录准确度达到 98%以上，物料清单准确度达到 95%以上，工艺路线准确度达到 95%以上</p>
-<p>D. 3 项数据中至少有两项数据的准确度应当达到 95%以上，另一项数据准确度达到 90%以上</p>
-<ol start="12">
-<li>在工艺路线中，通常要包括如下哪些数据元素？（）</li>
-</ol>
+<p>D. 3 项数据中至少有两项数据的准确度应当达到 95%以上，另一项数据准确度达到 90%以上</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>A</strong> 教材门槛依次为库存 95%、BOM 98%、工艺路线 98%。</div></details>
+</section>
+<section class="exercise" id="ex-12" aria-label="习题 12" data-key="A">
+<div class="exercise-label">习题 12</div>
+<div class="exercise-source"><p>在工艺路线中，通常要包括如下哪些数据元素？（）</p>
 <p>A. 准备时间和每件加工时间</p>
 <p>B. 准备时间和平均排队时间</p>
 <p>C. 每件加工时间和平均排队时间</p>
-<p>D. 准备时间，每件加工时间和平均排队时间</p>
-<p>13. 如下哪一项可以起到缩短提前期的作用? ( )</p>
+<p>D. 准备时间，每件加工时间和平均排队时间</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>A</strong> 工序通常给出准备时间和单位加工时间，平均排队时间一般由工作中心维护。</div></details>
+</section>
+<section class="exercise" id="ex-13" aria-label="习题 13" data-key="B">
+<div class="exercise-label">习题 13</div>
+<div class="exercise-source"><p>如下哪一项可以起到缩短提前期的作用? ( )</p>
 <p>A. 缩小加工批量</p>
 <p>B. 缩小加工批量并缩短排队队列</p>
 <p>C. 频繁变更生产的产品并缩短排队队列</p>
-<p>D. 频繁变更生产的产品，缩短排队队列，提高工作中心利用率</p>
-<ol start="14">
-<li>下面哪一项定义了制造件的工序执行顺序? ( )</li>
-</ol>
-<p>A. 物料主文件 B. 物料清单 C. 工艺路线 D. 车间日历</p>
-<ol start="15">
-<li>下面哪一项陈述最好地描述了物料清单在计划系统中的作用? ( )</li>
-</ol>
+<p>D. 频繁变更生产的产品，缩短排队队列，提高工作中心利用率</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>B</strong> 减小批量缩短加工等待，压缩队列进一步缩短排队时间。</div></details>
+</section>
+<section class="exercise" id="ex-14" aria-label="习题 14" data-key="C">
+<div class="exercise-label">习题 14</div>
+<div class="exercise-source"><p>下面哪一项定义了制造件的工序执行顺序? ( )</p>
+<p>A. 物料主文件 B. 物料清单 C. 工艺路线 D. 车间日历</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>C</strong> 工艺路线规定各工序的执行顺序。</div></details>
+</section>
+<section class="exercise" id="ex-15" aria-label="习题 15" data-key="D">
+<div class="exercise-label">习题 15</div>
+<div class="exercise-source"><p>下面哪一项陈述最好地描述了物料清单在计划系统中的作用? ( )</p>
 <p>A. 工程设计</p>
 <p>B. 确定订货批量</p>
 <p>C. 用于制造物料的过程</p>
-<p>D. 用于表述产品的结构</p>
-<ol start="16">
-<li>工作中心是( )。</li>
-</ol>
-<p>A. 具体的机器 B. 一组机器 C. 人 D. 以上全部</p>
-<ol start="17">
-<li>工作中心是( )。</li>
-</ol>
+<p>D. 用于表述产品的结构</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> BOM 用产品结构把父件需求传递给子件。</div></details>
+</section>
+<section class="exercise" id="ex-16" aria-label="习题 16" data-key="D">
+<div class="exercise-label">习题 16</div>
+<div class="exercise-source"><p>工作中心是( )。</p>
+<p>A. 具体的机器 B. 一组机器 C. 人 D. 以上全部</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>D</strong> 工作中心可按一台设备、设备组或人员定义。</div></details>
+</section>
+<section class="exercise" id="ex-17" aria-label="习题 17" data-key="C">
+<div class="exercise-label">习题 17</div>
+<div class="exercise-source"><p>工作中心是( )。</p>
 <p>A. 由 MRP 需求系统定义</p>
 <p>B. 由生产设施具体限制所决定</p>
 <p>C. 由能力管理所希望达到的控制程度所决定</p>
-<p>D. 上面说的都不对</p>
-<ol start="18">
-<li>物料代码与工作中心的关系通过什么来定义？( )</li>
-</ol>
-<p>A. 工艺路线 B. 物料清单 C. 产品 D. 生产订单</p><footer class="pager"><a href="chapter-03.html">← 上一章</a><a href="chapter-05.html">下一章 →</a></footer><p class="source">来源：04_基础数据——企业运营的关键.md · 扫描转写文本，未经逐页人工校勘</p></article></main></body></html>
+<p>D. 上面说的都不对</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>C</strong> 粒度取决于需要在哪一层分配和控制负荷。</div></details>
+</section>
+<section class="exercise" id="ex-18" aria-label="习题 18" data-key="A">
+<div class="exercise-label">习题 18</div>
+<div class="exercise-source"><p>物料代码与工作中心的关系通过什么来定义？( )</p>
+<p>A. 工艺路线 B. 物料清单 C. 产品 D. 生产订单</p></div>
+<details class="solution"><summary>查看参考答案</summary><div class="solution-text"><strong>A</strong> 路线把物料的各道工序分配给工作中心。</div></details>
+</section>
+</div><footer class="pager"><a href="chapter-03.html">← 上一章</a><a href="chapter-05.html">下一章 →</a></footer><p class="source">来源：04_基础数据——企业运营的关键.md · 扫描转写文本，未经逐页人工校勘</p></article></main></body></html>

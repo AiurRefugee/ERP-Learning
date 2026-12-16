@@ -104,3 +104,44 @@ html.note-open{overflow:hidden!important;scrollbar-gutter:auto;scrollbar-width:n
   .study-entry{gap:12px;margin-bottom:16px}
 }
 @media print{.study-entry,.study-action,.study-pick,.study-sheet{display:none!important}.term-link{text-decoration:none}}
+
+/* Chapter-end practice shares the article measure and theme. */
+.modern-erp>small,.exercise-info,.exercise-notice{color:var(--muted);font-size:13px}
+.modern-erp>small{display:block;margin:-6px 0 20px}
+.modern-sources{margin:20px 0;font-size:14px}
+.modern-sources summary,.solution summary{cursor:pointer;color:var(--accent)}
+.exercise-set{margin:0 0 36px}
+.exercise-info{margin-bottom:5px}
+.exercise-count,.exercise-notice{font-size:13px;margin-right:14px}
+.exercise{border-top:1px solid var(--line);padding:26px 0 24px;scroll-margin-top:68px}
+.exercise-set>.exercise:first-of-type{margin-top:16px}
+.exercise-label{font-size:13px;letter-spacing:.04em;color:var(--muted);margin-bottom:8px;font-weight:600}
+.exercise[data-done] .exercise-label::after{content:'　已作答';color:var(--accent);font-weight:400;letter-spacing:0}
+.exercise-source p{margin:0 0 9px;line-height:1.7}
+.exercise-source p:first-child{font-weight:550}
+.exercise-source p[hidden]{display:none}
+.exercise-source{overflow-wrap:anywhere}
+.exercise-ref,.exercise-source p.exercise-ref{font-size:14px;font-weight:400}
+.exercise-source img{max-height:330px;object-fit:contain;margin:14px auto}
+.exercise-source .table-scroll{margin:14px 0}
+.response{margin-top:14px;font-size:15px}
+.exercise-draft{display:block;box-sizing:border-box;resize:vertical;width:100%;font:400 16px/1.65 var(--font);padding:12px;border:1px solid var(--line);color:var(--ink);background:var(--bg);min-height:76px;border-radius:3px}
+.exercise-draft:focus-visible,.solution summary:focus-visible,.exercise-option:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.exercise-choices,.exercise-controls{display:flex;flex-wrap:wrap;gap:8px}
+.exercise-list{display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+.exercise-option{display:flex;align-items:baseline;gap:10px;padding:9px 12px;cursor:pointer;line-height:1.55;border:1px solid var(--line);border-radius:3px;min-width:0;overflow-wrap:anywhere}
+.exercise-option input{margin:0;accent-color:var(--accent)}
+.exercise-option strong{font-size:14px;color:var(--muted)}
+.exercise-option:hover{background:var(--side)}
+.exercise-option:has(:checked){border-color:var(--accent);background:var(--active)}
+.exercise-controls{align-items:center;gap:14px;margin-top:10px;font-size:14px}
+.exercise-link,.exercise-check{font:inherit;cursor:pointer;background:none;border:0;padding:5px 0;color:var(--accent);font-size:14px}
+.exercise-check{color:var(--bg);background:var(--accent);padding:7px 14px;border-radius:3px}
+.answer-status{color:var(--muted)}
+.answer-status[data-correct=true]{color:var(--accent)}
+.solution{margin-top:10px;background:var(--side);font-size:15px}
+.solution summary{font-weight:500;padding:11px 14px;font-size:14px}
+.solution-text{padding:0 16px 15px;line-height:1.8;overflow-wrap:anywhere}
+.solution-text strong{color:var(--accent);margin-right:6px}
+@media(max-width:550px){.exercise{padding:20px 0}.exercise-option{padding:10px}.exercise-choices{gap:5px}.exercise-notice{display:block}}
+@media print{.exercise-controls,.exercise-draft,.exercise-notice,.exercise-link,.exercise-count{display:none}.solution{break-inside:avoid}}
