@@ -12,4 +12,6 @@ for p in pages:
 s=BeautifulSoup((root/'chapter-02.html').read_text(encoding='utf-8'),'html.parser')
 assert len(s.select('learning-note'))==2
 assert s.find(id='s-2-2-3') and s.select_one('article table')
+assert s.select_one('h4#s-2-2-3 + learning-note > mrp-demo')
+assert s.select_one('#s-2-2-2 + learning-note')
 print('21 chapters, outline links, MRP notes and tables verified')

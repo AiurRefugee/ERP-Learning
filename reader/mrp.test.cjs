@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {calculateMRP}=require('./mrp.js');
+const d={initial:23,lead:4,safety:0,moq:0,gross:[0,20,0,25,0,15,12,0],scheduled:[0,0,30,0,0,0,0,0]};
+let r=calculateMRP(d);
+assert.deepEqual(r.rows.map(x=>x.raw),[23,3,33,8,8,-7,-19,-19]);
+assert.deepEqual(r.rows.map(x=>x.net),[0,0,0,0,0,7,12,0]);
+assert.deepEqual(r.releases,[0,7,12,0,0,0,0,0]);
+assert.deepEqual(r.rows.map(x=>x.stock),[23,3,33,8,8,0,0,0]);
+r=calculateMRP({...d,moq:20});
+assert.deepEqual(r.rows.map(x=>x.receipt),[0,0,0,0,0,20,0,0]);
+assert.equal(r.rows.at(-1).stock,1);
+r=calculateMRP({...d,lead:20});
+assert.equal(r.exceptions.length,2);
+r=calculateMRP({...d,lead:0,safety:10});
+assert.ok(r.rows.every(x=>x.stock>=10));
+assert.deepEqual(r.releases,r.rows.map(x=>x.receipt));
+console.log('MRP defaults, MOQ, safety stock, zero lead and overdue releases passed');

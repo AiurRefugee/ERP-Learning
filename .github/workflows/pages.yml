@@ -27,6 +27,7 @@ jobs:
       - run: pip install -r reader/requirements.txt
       - run: python reader/build.py
       - run: python reader/smoke.py
+      - run: node reader/mrp.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
