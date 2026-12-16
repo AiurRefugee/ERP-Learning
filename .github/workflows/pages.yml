@@ -2,45 +2,18 @@ name: Publish static textbook
 on:
   push:
     branches: [main]
-    paths: ['docs/**','reader/migrate_static.py','reader/verify-static.cjs','.github/workflows/pages.yml']
+    paths: ['docs/**','reader/*.cjs','.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  migrate:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - id: check
-        run: |
-          if [ ! -f docs/index.html ]; then
-            echo "needed=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.check.outputs.needed == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - if: steps.check.outputs.needed == 'true'
-        run: |
-          pip install -r reader/requirements.txt latex2mathml==3.78.1
-          python reader/migrate_static.py
-          python reader/smoke.py
-          node reader/mrp.test.cjs
-          node reader/verify-static.cjs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f docs
-          git commit -m "Commit standalone HTML textbook and native MathML"
-          git push origin HEAD:main
   publish:
-    needs: migrate
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -48,9 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
       - run: test -f docs/index.html
+      - run: node --check docs/reader.js
       - run: node --check docs/mrp.js
       - run: node reader/mrp.test.cjs
       - run: node reader/verify-static.cjs
@@ -58,5 +31,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      - name: Confirm artifact is visible to Pages API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts | map(select(.name == "github-pages" and .expired == false)) | length' | grep -qx 1; then
+              echo "Pages artifact is available."
+              exit 0
+            fi
+            echo "Artifact metadata not visible yet (attempt $attempt/12)."
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata did not become available."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
